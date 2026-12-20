@@ -1,0 +1,249 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f437941fa6ee4e4479a4e51ab0f1eefb, type: 3}
+  m_Name: PhysicsSettingsStore
+  m_EditorClassIdentifier: soupday.cc3_unity_tools.runtime::Reallusion.Import.PhysicsSettingsStore
+  colliderSettings: []
+  clothSettings: []
+  abstractColliderSettings:
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.00004077771, y: 0.22535078, z: -0.015033979}
+    localRotation: {x: -0.00000002770684, y: -0.000000021711452, z: -0.000000117096704, w: 1}
+    height: 0.44611835
+    radius: 0.052200556
+    name: CC_Base_L_Calf_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: 0.0043375376, y: 0.21803984, z: 0.01209855}
+    localRotation: {x: -0.01095837, y: -0.0022114362, z: 0.01549729, w: 0.9998174}
+    height: 0.531071
+    radius: 0.07620629
+    name: CC_Base_L_Thigh_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: 0.00007109121, y: 0.2253537, z: -0.014865832}
+    localRotation: {x: -0.00000007613559, y: 0.00000002910382, z: 0.00000015146094, w: 1}
+    height: 0.4461182
+    radius: 0.05210398
+    name: CC_Base_R_Calf_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.004313786, y: 0.21807587, z: 0.012117498}
+    localRotation: {x: -0.011025818, y: -0.0018709444, z: -0.015545405, w: 0.9998166}
+    height: 0.53108686
+    radius: 0.07585361
+    name: CC_Base_R_Thigh_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.0011642581, y: 0.04458298, z: 0.0115344785}
+    localRotation: {x: 0.000000037252885, y: 0.000000040978176, z: -0.00000008041385, w: -1}
+    height: 0.09418014
+    radius: 0.026149616
+    name: CC_Base_L_Hand_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.001514311, y: 0.0914362, z: -0.0034417405}
+    localRotation: {x: -0.0070946882, y: -0.00000016965342, z: 0.00000012333423, w: 0.99997485}
+    height: 0.26094112
+    radius: 0.029270172
+    name: CC_Base_L_Forearm_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.012569936, y: 0.098314926, z: -0.005589388}
+    localRotation: {x: -0.000000029802315, y: -0.00000008079221, z: 0.00000009321955, w: 1}
+    height: 0.31351313
+    radius: 0.044555765
+    name: CC_Base_L_Upperarm_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.0000007605526, y: 0.06729687, z: 0.0319327}
+    localRotation: {x: 0.00000014901158, y: 0.000000020314896, z: 0.0000000053173728, w: 1}
+    height: 0.2153004
+    radius: 0.068606906
+    name: CC_Base_Head_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: 0.000000113254096, y: 0.017228842, z: 0.001704471}
+    localRotation: {x: -0.7895814, y: -0.00000005624245, z: 0.00000006938581, w: 0.61364585}
+    height: 0.14106648
+    radius: 0.042955976
+    name: CC_Base_NeckTwist01_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.000021328922, y: -0.106620654, z: 0.032732677}
+    localRotation: {x: 0.00000007450578, y: -0.70710677, z: -0.000000014901156, w: 0.7071068}
+    height: 0.25435686
+    radius: 0.097485006
+    name: CC_Base_NeckTwist01_Capsule(0)
+    axis: 2
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: 0.06999113, y: -0.13139051, z: 0.091980435}
+    localRotation: {x: -0.35282096, y: -0.61279476, z: 0.35282096, w: 0.6127948}
+    height: 0.25353652
+    radius: 0.060795292
+    name: CC_Base_NeckTwist01_Capsule(1)
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.07000876, y: -0.1313925, z: 0.091976665}
+    localRotation: {x: -0.35282096, y: -0.61279476, z: 0.35282096, w: 0.6127948}
+    height: 0.25353652
+    radius: 0.060795292
+    name: CC_Base_NeckTwist01_Capsule(2)
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: 0.001373684, y: 0.044734817, z: 0.008864899}
+    localRotation: {x: -0.00000002491287, y: 0.0000001066364, z: -0.000000083295134, w: 1}
+    height: 0.09419302
+    radius: 0.028344497
+    name: CC_Base_R_Hand_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.0015077728, y: 0.09143593, z: -0.0034385456}
+    localRotation: {x: -0.0070946035, y: 0.000000088417394, z: -0.00000008748923, w: 0.99997485}
+    height: 0.26091284
+    radius: 0.029247213
+    name: CC_Base_R_Forearm_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: 0.012566367, y: 0.098382555, z: -0.005588023}
+    localRotation: {x: 0.000000022351735, y: 0.0000000761938, z: -0.00000008665663, w: 1}
+    height: 0.31364554
+    radius: 0.04455345
+    name: CC_Base_R_Upperarm_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: 0.0000021171322, y: 0.16141038, z: -0.0003221743}
+    localRotation: {x: -0.036970086, y: -0.7061397, z: 0.0369701, w: 0.7061396}
+    height: 0.2714013
+    radius: 0.109958254
+    name: CC_Base_Spine01_Capsule(1)
+    axis: 2
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: 0.0545507, y: 0.05827939, z: 0.002850097}
+    localRotation: {x: 0.1721626, y: 0.022665609, z: 0.12854321, w: 0.9763826}
+    height: 0.40305182
+    radius: 0.0749806
+    name: CC_Base_Hip_Capsule
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  - transform: {fileID: 0}
+    isEnabled: 1
+    localPosition: {x: -0.05455078, y: 0.05827943, z: 0.0028500746}
+    localRotation: {x: 0.17216264, y: -0.022665646, z: -0.12854327, w: 0.9763826}
+    height: 0.40305182
+    radius: 0.0749806
+    name: CC_Base_Hip_Capsule(0)
+    axis: 1
+    colliderTypes: 8
+    nativeRef: {fileID: 0}
+    magicaRef: {fileID: 0}
+    dynamicRef: {fileID: 0}
+  gizmoState:
+    gizmosEnabled: 0
+    capsuleEnabled: 0
+    clothEnabled: 0
+    sphereEnabled: 0
+    boxEnabled: 0
+    magicaCapsuleEnabled: 0
+    magicaCapsuleIconEnabled: 0
+    magicaClothEnabled: 0
+    magicaClothIconEnabled: 0
+    magicaSphereEnabled: 0
+    magicaSphereIconEnabled: 0
+    magicaPlaneEnabled: 0
+    magicaPlaneIconEnabled: 0
+    iconSize: 0
+    iconsEnabled: 0

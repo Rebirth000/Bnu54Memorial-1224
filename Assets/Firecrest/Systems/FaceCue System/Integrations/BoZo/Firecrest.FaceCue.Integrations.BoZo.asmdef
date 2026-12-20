@@ -1,0 +1,16 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.BoZo",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.BoZo",
+    "references": [
+        "Firecrest.FaceCue"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

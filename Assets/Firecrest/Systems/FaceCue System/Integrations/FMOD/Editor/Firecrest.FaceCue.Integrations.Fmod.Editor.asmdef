@@ -1,0 +1,22 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.Fmod.Editor",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Editor",
+    "references": [
+        "Firecrest.FaceCue.Integrations.Fmod",
+        "Firecrest.FaceCue",
+        "Firecrest.FaceCue.Editor",
+        "FMODUnity",
+        "FMODUnityEditor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

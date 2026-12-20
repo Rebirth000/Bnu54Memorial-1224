@@ -1,0 +1,20 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.BoZo.Editor",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Editor",
+    "references": [
+        "Firecrest.FaceCue.Integrations.BoZo",
+        "Firecrest.FaceCue",
+        "Firecrest.FaceCue.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

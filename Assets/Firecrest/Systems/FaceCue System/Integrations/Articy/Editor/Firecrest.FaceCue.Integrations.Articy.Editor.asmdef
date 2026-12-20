@@ -1,0 +1,20 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.Articy.Editor",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.Articy",
+    "references": [
+        "Firecrest.FaceCue",
+        "Firecrest.FaceCue.Editor",
+        "Firecrest.FaceCue.Integrations.Articy"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,28 @@
+{
+    "name": "Firecrest.FaceCue.Editor",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Editor",
+    "references": [
+        "Firecrest.FaceCue",
+        "Firecrest.FaceCue.Solve",
+        "Firecrest.FaceCue.Integrations.CharacterCreator",
+        "Firecrest.FaceCue.Integrations.Vrm",
+        "Firecrest.Themer.Editor",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
+        "Unity.Addressables.Editor",
+        "Unity.Timeline",
+        "Unity.Timeline.Editor",
+        "Unity.Formats.Fbx.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

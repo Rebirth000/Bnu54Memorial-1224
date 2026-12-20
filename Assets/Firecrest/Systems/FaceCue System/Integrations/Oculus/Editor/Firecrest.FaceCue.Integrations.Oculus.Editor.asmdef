@@ -1,0 +1,21 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.Oculus.Editor",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Editor",
+    "references": [
+        "Firecrest.FaceCue.Integrations.Oculus",
+        "Firecrest.FaceCue",
+        "Firecrest.FaceCue.Editor",
+        "Oculus.LipSync"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

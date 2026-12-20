@@ -1,0 +1,17 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.Uma",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.Uma",
+    "references": [
+        "Firecrest.FaceCue",
+        "UMA_Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

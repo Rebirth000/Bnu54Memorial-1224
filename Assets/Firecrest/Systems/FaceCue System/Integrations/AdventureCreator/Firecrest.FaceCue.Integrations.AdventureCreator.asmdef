@@ -1,0 +1,17 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.AdventureCreator",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.AdventureCreator",
+    "references": [
+        "Firecrest.FaceCue",
+        "AC"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

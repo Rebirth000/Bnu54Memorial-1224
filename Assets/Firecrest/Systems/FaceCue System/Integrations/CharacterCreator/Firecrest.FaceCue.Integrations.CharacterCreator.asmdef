@@ -1,0 +1,17 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.CharacterCreator",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.CharacterCreator",
+    "references": [
+        "Firecrest.FaceCue",
+        "soupday.cc3_unity_tools.project_runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

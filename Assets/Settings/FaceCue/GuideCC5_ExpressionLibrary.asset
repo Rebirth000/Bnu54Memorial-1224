@@ -1,0 +1,304 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ad110744426f98498aad9f08f4ff6db, type: 3}
+  m_Name: GuideCC5_ExpressionLibrary
+  m_EditorClassIdentifier: Firecrest.FaceCue::Firecrest.Systems.FaceCue.ExpressionLibraryAsset
+  data:
+    libraryId: guide-cc5-layers
+    defaults:
+      region: 
+      shape: 
+      addPolicy: 
+      modeLock: 
+      globalRegionLock: 0
+      defaultComponents: []
+    recipes:
+    - name: browGather
+      title: "\u7709\u5FC3\u5185\u6536"
+      displayName: "\u7709\u5FC3\u5185\u6536"
+      description: "\u7709\u5FC3\u5185\u6536"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: browSet
+      title: "\u538B\u7709"
+      displayName: "\u538B\u7709"
+      description: "\u538B\u7709"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: innerLift
+      title: "\u7709\u5934\u62AC\u8D77"
+      displayName: "\u7709\u5934\u62AC\u8D77"
+      description: "\u7709\u5934\u62AC\u8D77"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: outerLift
+      title: "\u7709\u5C3E\u8212\u5C55"
+      displayName: "\u7709\u5C3E\u8212\u5C55"
+      description: "\u7709\u5C3E\u8212\u5C55"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: openLid
+      title: "\u4E0A\u7751\u6253\u5F00"
+      displayName: "\u4E0A\u7751\u6253\u5F00"
+      description: "\u4E0A\u7751\u6253\u5F00"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: lowerLid
+      title: "\u4E0B\u7751\u6536\u7D27"
+      displayName: "\u4E0B\u7751\u6536\u7D27"
+      description: "\u4E0B\u7751\u6536\u7D27"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: focusLid
+      title: "\u773C\u89D2\u805A\u7126"
+      displayName: "\u773C\u89D2\u805A\u7126"
+      description: "\u773C\u89D2\u805A\u7126"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: softCheek
+      title: "\u8138\u988A\u63D0\u8D77"
+      displayName: "\u8138\u988A\u63D0\u8D77"
+      description: "\u8138\u988A\u63D0\u8D77"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: cornerLift
+      title: "\u5634\u89D2\u4E0A\u626C"
+      displayName: "\u5634\u89D2\u4E0A\u626C"
+      description: "\u5634\u89D2\u4E0A\u626C"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: cornerPull
+      title: "\u5634\u89D2\u7275\u5F15"
+      displayName: "\u5634\u89D2\u7275\u5F15"
+      description: "\u5634\u89D2\u7275\u5F15"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: cornerSet
+      title: "\u5634\u89D2\u6536\u5E73"
+      displayName: "\u5634\u89D2\u6536\u5E73"
+      description: "\u5634\u89D2\u6536\u5E73"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: thinkBrowSet
+      title: "\u601d\u8003\u538b\u7709"
+      displayName: "\u601d\u8003\u538b\u7709"
+      description: "\u601d\u8003\u538b\u7709"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: thinkBrowLift
+      title: "\u601d\u8003\u6311\u7709"
+      displayName: "\u601d\u8003\u6311\u7709"
+      description: "\u601d\u8003\u6311\u7709"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep
+    - name: thinkLipPress
+      title: "\u601d\u8003\u62bf\u5634"
+      displayName: "\u601d\u8003\u62bf\u5634"
+      description: "\u601d\u8003\u62bf\u5634"
+      iconFilename: 
+      iconPath: 
+      shape: Inherit
+      addPolicy: Inherit
+      modeLock: Inherit
+      componentDefaultMode: 
+      region: inherit
+      regionLocked: 0
+      components: []
+      style: Sustained
+      rampUp: 0.32
+      durHold: 0
+      rampDown: 0.42
+      easing: 
+      easingUp: SmoothStep
+      easingDown: SmoothStep

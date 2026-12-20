@@ -1,0 +1,25 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.AdventureCreator.Editor",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.AdventureCreator",
+    "references": [
+        "Firecrest.FaceCue",
+        "Firecrest.FaceCue.Editor",
+        "Firecrest.FaceCue.Integrations.AdventureCreator",
+        "AC",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
+        "Unity.Localization",
+        "Firecrest.FaceCue.Integrations.Localization.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

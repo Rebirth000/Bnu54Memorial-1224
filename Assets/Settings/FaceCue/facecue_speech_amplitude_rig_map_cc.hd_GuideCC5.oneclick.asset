@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc48edbd8dc204c458b61948f98d5361, type: 3}
+  m_Name: facecue_speech_amplitude_rig_map_cc.hd_GuideCC5.oneclick
+  m_EditorClassIdentifier: Firecrest.FaceCue::Firecrest.Systems.FaceCue.AmplitudeRigMapAsset
+  data:
+    version: 1
+    rigId: cc.hd-amplitude
+    displayName: Character Creator CC5 - HD Amplitude
+    recipes:
+    - name: small
+      displayName: 
+      components:
+      - name: jaw
+        enabled: 1
+        description: 
+        entries:
+        - shape: Jaw_Open
+          weight: 0.2
+          specificRenderers: []
+          mode: 
+          shapeLeft: 
+          shapeRight: 
+          region: inherit
+          sourceRecipeEntryId: acmp.small.jaw
+        region: inherit
+      entries: []
+      settings:
+        amplitudeFloor: 0.05
+        amplitudeCeiling: 0.45
+        responseCurve: Linear
+        curveData:
+          keys: []
+        smoothingMode: Inherit
+        smoothing: 0.06
+        attack: 0.04
+        release: 0.1
+      region: inherit
+    - name: medium
+      displayName: 
+      components:
+      - name: jaw
+        enabled: 1
+        description: 
+        entries:
+        - shape: Jaw_Open
+          weight: 0.5
+          specificRenderers: []
+          mode: 
+          shapeLeft: 
+          shapeRight: 
+          region: inherit
+          sourceRecipeEntryId: acmp.medium.jaw
+        - shape: 
+          weight: 0.3
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Mouth_LowerLip_Depress_L
+          shapeRight: Mouth_LowerLip_Depress_R
+          region: inherit
+          sourceRecipeEntryId: acmp.medium.lowerDepress
+        region: inherit
+      entries: []
+      settings:
+        amplitudeFloor: 0.25
+        amplitudeCeiling: 0.7
+        responseCurve: Linear
+        curveData:
+          keys: []
+        smoothingMode: Inherit
+        smoothing: 0.06
+        attack: 0.04
+        release: 0.1
+      region: inherit
+    - name: large
+      displayName: 
+      components:
+      - name: jaw
+        enabled: 1
+        description: 
+        entries:
+        - shape: Jaw_Open
+          weight: 0.85
+          specificRenderers: []
+          mode: 
+          shapeLeft: 
+          shapeRight: 
+          region: inherit
+          sourceRecipeEntryId: acmp.large.jaw
+        region: inherit
+      entries: []
+      settings:
+        amplitudeFloor: 0.55
+        amplitudeCeiling: 1
+        responseCurve: Linear
+        curveData:
+          keys: []
+        smoothingMode: Inherit
+        smoothing: 0.06
+        attack: 0.04
+        release: 0.1
+      region: inherit
+    rendererGroups:
+    - id: face
+      pattern: ^CC_Base_Body$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Face + body carrier. The primary mesh, the only one with Merged_Open_Mouth.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: eyes
+      pattern: ^CC_Base_(EyeOcclusion|TearLine)$|Eyelash|Lash
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Eye occlusion, tear line, lashes. Carry the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: brows
+      pattern: Brow
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Brow mesh. Carries the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: others
+      pattern: ^(Boxers|Canvas_shoes|CC_Base_Eye|CC_Base_Teeth|CC_Base_Tongue|Layered_sweater|Rocker_Jeans|Side_Part|Side_Part_Extracted1)$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Anything else the export adds. Driven so an unexpected carrier
+        is not silently ignored.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 1
+    ignoreCase: 0
+    settings:
+      selectionMode: Layered
+      primaryBias: 0.5
+      triggerDistribution: SquaredIn
+      bandOverlap: 0.5
+      loudnessScaling: 
+      loudnessMetric: 
+      loudnessFloorDb: 0
+      loudnessCeilingDb: 0
+    region: inherit
+  oneClick:
+    familyId: cc.hd
+    characterId: GuideCC5

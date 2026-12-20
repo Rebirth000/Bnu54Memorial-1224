@@ -1,0 +1,38 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.YarnSpinner.Editor",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.YarnSpinner",
+    "references": [
+        "Firecrest.FaceCue",
+        "Firecrest.FaceCue.Editor",
+        "Firecrest.FaceCue.Integrations.YarnSpinner",
+        "YarnSpinner.Unity",
+        "YarnSpinner.Unity.Editor",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
+        "Unity.Localization",
+        "Unity.Localization.Editor",
+        "Firecrest.FaceCue.Integrations.Localization.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "dev.yarnspinner.unity",
+            "expression": "[3.0.0,3.1.0)",
+            "define": "FACECUE_YARN_SPINNER_BEFORE_3_1"
+        },
+        {
+            "name": "dev.yarnspinner.unity",
+            "expression": "[3.0.0,3.2.3)",
+            "define": "FACECUE_YARN_SPINNER_BEFORE_3_2_3"
+        }
+    ],
+    "noEngineReferences": false
+}

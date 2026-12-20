@@ -1,0 +1,147 @@
+THIRD-PARTY NOTICES
+===================
+
+FaceCue bundles the third-party software components listed below, and the font
+listed at the end. Most of the components ship inside the Cue Baker, FaceCue's
+editor-only bake tooling. Each is shown with its version, copyright, and
+license. Full license texts are in the "Third-Party Licenses/" folder beside
+this file, except naist-jdic's, which ships inside its own data folder (see
+below).
+
+Content under Demo/ carries its own notices, in a text file inside the folder of
+the item it covers.
+
+--------------------------------------------------------------------------------
+ONNX Runtime  (Microsoft.ML.OnnxRuntime, .DirectML, .Gpu, .Managed)  v1.24.4
+    License: MIT  ->  Third-Party Licenses/MIT.txt
+    Copyright (c) Microsoft Corporation.
+    https://github.com/microsoft/onnxruntime
+    (ONNX Runtime also ships its own ThirdPartyNotices for its transitive deps,
+     included in the upstream package.)
+
+DirectML  (Microsoft.AI.DirectML)  v1.15.4
+    License: Microsoft Software License Terms (proprietary, redistributable)
+    ->  Third-Party Licenses/DirectML-LICENSE.txt  +  DirectML-LICENSE-CODE.txt
+    Copyright (c) Microsoft Corporation.
+    https://github.com/microsoft/DirectML
+
+System.Text.Json  v8.0.5
+System.Text.Encodings.Web  v8.0.0
+Microsoft.Bcl.AsyncInterfaces  v8.0.0
+    License: MIT  ->  Third-Party Licenses/MIT.txt
+    Copyright (c) .NET Foundation and Contributors.
+    https://github.com/dotnet/runtime
+
+NAudio  v2.3.0  (+ NAudio.Core/Asio/Midi/Wasapi/WinForms/WinMM)
+    License: MIT  ->  Third-Party Licenses/MIT.txt
+    Copyright (c) Mark Heath & Contributors.
+    https://github.com/naudio/NAudio
+
+NAudio.Vorbis  v1.5.0
+    License: MIT  ->  Third-Party Licenses/MIT.txt
+    Copyright (c) Andrew Ward.
+    https://github.com/naudio/Vorbis
+
+NVorbis  v0.10.4
+    License: MIT  ->  Third-Party Licenses/MIT.txt
+    Copyright (c) 2020 Andrew Ward.
+    https://github.com/NVorbis/NVorbis
+
+NLayer  v3.0.1  (modified, built into the Cue Baker)
+    License: MIT  ->  Third-Party Licenses/MIT.txt
+    Copyright (c) 2018 Mark Heath, Andrew Ward & Contributors.
+    https://github.com/naudio/NLayer
+
+NAudio.Flac  (BunLabs.NAudio.Flac)  v2.0.1
+    License: MS-PL  ->  Third-Party Licenses/MS-PL.txt
+    Copyright (c) Vivelin / BunLabs.
+    https://github.com/BunLabs/NAudio.Flac
+
+NWaves  v0.9.6
+    License: MIT  ->  Third-Party Licenses/MIT.txt
+    Copyright (c) Tim Sharii (ar1st0crat).
+    https://github.com/ar1st0crat/NWaves
+
+naist-jdic  (Japanese morphological dictionary, data)
+    License: BSD-3-Clause  ->  Baker/Editor/Plugins/naist-jdic/COPYING
+    Copyright (c) Nara Institute of Science and Technology (NAIST), Japan
+                + The UniDic Consortium.
+
+langid.py / py3langid  (language-identification model + algorithm, vendored)
+    License: BSD-3-Clause  ->  Third-Party Licenses/langid-LICENSE.txt
+    Original code: Copyright (c) 2011 Marco Lui & Tim Baldwin.
+    Fork (py3langid): Copyright (c) 2021 Adrien Barbaresi.
+    https://github.com/adbar/py3langid  (fork of https://github.com/saffsd/langid.py)
+    The Naive-Bayes classifier is reimplemented in C# and the trained model
+    (langid_model.bin) is bundled inside Firecrest.Systems.FaceCue.Sentis.dll. It
+    powers the baker's auto-detect language suggestion in the Multilingual
+    Transcript mode.
+
+OVR LipSync  (Meta / Oculus, bundled integration under Integrations/Oculus/LipSync/)
+    License: Oculus Audio SDK License v3.3 (redistribution permitted, keeping its
+        copyright notice, conditions and disclaimer with the code)
+        ->  Third-Party Licenses/Oculus-Audio-SDK-3.3.txt
+    Copyright (c) Facebook Technologies, LLC and its affiliates. All rights reserved.
+    https://developer.oculus.com/licenses/audio-3.3/
+    Per the license: the "Oculus"/"Facebook" names may not be used to endorse or
+    promote this product without Meta's prior written permission (§3.3 / §4), and any
+    modified Audio SDK files must carry prominent notices that they were changed (§3.4).
+
+--------------------------------------------------------------------------------
+FONT
+--------------------------------------------------------------------------------
+
+JetBrains Mono  v2.211  (Editor/Fonts/JetBrainsMono.ttf)
+    License: SIL OFL 1.1  ->  Third-Party Licenses/OFL-1.1.txt
+    Copyright 2020 The JetBrains Mono Project Authors.
+    https://github.com/JetBrains/JetBrainsMono
+    Editor-only, used for the example blocks in FaceCue's help popups. The bundled
+    file is a Latin subset of the upstream font, converted to TrueType, which the
+    license calls a Modified Version and permits. It carries no Reserved Font
+    Name.
+
+================================================================================
+Bundled recognizer models
+================================================================================
+(Present only when the package was built with a recognizer model included.)
+
+--------------------------------------------------------------------------------
+charsiu_en_w2v2_fc_10ms
+--------------------------------------------------------------------------------
+Charsiu Recognizer (English) -- License
+
+Component:    charsiu (free decode) + charsiu_forced_en (transcript required)
+Model:        charsiu/en_w2v2_fc_10ms (English, wav2vec2-base + ARPABET head)
+Upstream:     https://github.com/lingjzhu/charsiu
+              https://huggingface.co/charsiu/en_w2v2_fc_10ms
+License:      MIT License
+
+Attribution:
+  Model by Jian Zhu et al. (University of Michigan), released as part
+  of the Charsiu open-source forced aligner.
+  Paper: "Phone-to-audio alignment without text: A Semi-supervised
+         Approach" (Zhu et al., 2022; arXiv:2110.03876)
+  Original source: https://github.com/lingjzhu/charsiu
+
+
+MIT License
+
+Copyright (c) 2021 Jian Zhu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

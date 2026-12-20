@@ -1,0 +1,9 @@
+<!--
+  Preserve the runtime phoneme-library assembly against a customer's managed stripping.
+  The FaceCue runtime scripts compile-reference it directly, so the public entry types are
+  rooted, but the resolver and the (obfuscated) internals are reached only through that seam.
+  Belt-and-suspenders: proven to hold at High managed stripping. Ships alongside the DLL.
+-->
+<linker>
+  <assembly fullname="Firecrest.Systems.FaceCue.Core" preserve="all" />
+</linker>

@@ -1,0 +1,22 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.Naninovel.Editor",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.Naninovel",
+    "references": [
+        "Firecrest.FaceCue",
+        "Firecrest.FaceCue.Editor",
+        "Firecrest.FaceCue.Integrations.Naninovel",
+        "Elringus.Naninovel.Runtime",
+        "Elringus.Naninovel.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,8 @@
+{
+    "cues": [
+        { "start": 0.5, "end": 1.5, "emotion": "Surprised", "intensity": 1.0, "rampUp": 0.5, "rampDown": 2.0 },
+        { "start": 4.0, "end": 6.0, "emotion": "Happy",     "intensity": 1.0, "rampUp": 0.05, "rampDown": 1.5 },
+        { "start": 8.0, "end": 10.0, "emotion": "Angry",    "intensity": 1.0, "rampUp": 0.1, "rampDown": 1.0 },
+        { "start": 11.5, "end": 14.5, "emotion": "Sad",     "intensity": 1.0, "rampUp": 1.0, "rampDown": 3.0 }
+    ]
+}

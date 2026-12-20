@@ -1,0 +1,17 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.Oculus",
+    "rootNamespace": "Firecrest.Systems.FaceCue",
+    "references": [
+        "Firecrest.FaceCue",
+        "Oculus.LipSync"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

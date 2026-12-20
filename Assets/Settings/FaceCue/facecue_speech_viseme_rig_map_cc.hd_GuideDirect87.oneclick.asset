@@ -1,0 +1,752 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f82ea082c0006694fabf63b661fa2ab1, type: 3}
+  m_Name: facecue_speech_viseme_rig_map_cc.hd_GuideDirect87.oneclick
+  m_EditorClassIdentifier: Firecrest.FaceCue::Firecrest.Systems.FaceCue.VisemeRigMapAsset
+  data:
+    version: 1
+    rigId: cc.hd-viseme
+    displayName: Character Creator CC5 - HD Viseme
+    recipes:
+    - name: f
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Affricate
+        weight: 0.42727274
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.f.jaw.affricate
+      - shape: V_Explosive
+        weight: 0.7
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.f.lip.explosive
+      - shape: V_Dental_Lip
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.f.lip.dentalLip
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: t
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.05
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.t.jaw.open
+      - shape: V_Wide
+        weight: 0.2
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.t.lip.wide
+      - shape: V_Lip_Open
+        weight: 0.6
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.t.lip.lipOpen
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: th
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.25
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.th.jaw.open
+      - shape: V_Lip_Open
+        weight: 0.45
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.th.lip.lipOpen
+      - shape: V_Wide
+        weight: 0.2
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.th.lip.wide
+      - shape: V_Dental_Lip
+        weight: 0.2
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.th.lip.dentalLip
+      - shape: V_Tongue_Out
+        weight: 0.6
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.th.tongue.tongueOut
+      - shape: V_Tongue_Raise
+        weight: 0.135
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.th.tongue.tongueRaise
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: oh
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.6
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.oh.jaw.open
+      - shape: V_Tight
+        weight: 0.5
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.oh.lip.tight
+      - shape: V_Tight_O
+        weight: 0.55
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.oh.lip.tightO
+      - shape: V_Lip_Open
+        weight: 0.25
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.oh.lip.lipOpen
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: ee
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.15
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.ee.jaw.open
+      - shape: V_Lip_Open
+        weight: 0.35
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.ee.lip.lipOpen
+      - shape: V_Wide
+        weight: 0.9
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.ee.lip.wide
+      - shape: V_Dental_Lip
+        weight: 0.4
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.ee.lip.dentalLip
+      - shape: V_Tongue_Raise
+        weight: 0.8
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.ee.tongue.tongueRaise
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: aa
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.aa.jaw.open
+      - shape: V_Tight
+        weight: 0.15
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.aa.lip.tight
+      - shape: Tongue_Down
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.aa.tongue.down
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: closed
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Explosive
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.closed.lip.explosive
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: r
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.15
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.r.jaw.open
+      - shape: V_Affricate
+        weight: 0.1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.r.lip.affricate
+      - shape: V_Tight
+        weight: 0.35
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.r.lip.tight
+      - shape: V_Tight_O
+        weight: 0.5
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.r.lip.tightO
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: standby
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Lip_Open
+        weight: 0.25
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.standby.lip.lipOpen
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: eh
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.7
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.eh.jaw.open
+      - shape: V_Wide
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.eh.lip.wide
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: k
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.25
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.k.jaw.open
+      - shape: V_Wide
+        weight: 0.1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.k.lip.wide
+      - shape: V_Lip_Open
+        weight: 0.1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.k.lip.lipOpen
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: n
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Lip_Open
+        weight: 0.3
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.n.lip.lipOpen
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: oo
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.25
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.oo.jaw.open
+      - shape: V_Tight_O
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.oo.lip.tightO
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: s
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Wide
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.s.lip.wide
+      - shape: V_Lip_Open
+        weight: 0.5
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.s.lip.lipOpen
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: sh
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.05
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.sh.jaw.open
+      - shape: V_Tight
+        weight: 0.3
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.sh.lip.tight
+      - shape: V_Affricate
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.sh.lip.affricate
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: ah
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.7
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.ah.jaw.open
+      - shape: V_Tight
+        weight: 0.15
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.ah.lip.tight
+      - shape: Tongue_Down
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.ah.tongue.down
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: extraOpenness
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Open
+        weight: 0.1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.extraOpenness.jaw.open
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: extraRounding
+      displayName: 
+      components: []
+      entries:
+      - shape: V_Tight_O
+        weight: 0.4
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: v87.extraRounding.lip.tightO
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: neutral
+      displayName: 
+      components: []
+      entries: []
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    rendererGroups:
+    - id: face
+      pattern: ^CC_Base_Body$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Face + body carrier. The primary mesh, the only one with Merged_Open_Mouth.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: eyes
+      pattern: ^CC_Base_(EyeOcclusion|TearLine)$|Eyelash|Lash
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Eye occlusion, tear line, lashes. Carry the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: brows
+      pattern: Brow
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Brow mesh. Carries the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: others
+      pattern: ^(Boxers|Canvas_shoes|CC_Base_Eye|CC_Base_Teeth|CC_Base_Tongue|Layered_sweater|Rocker_Jeans|Side_Part|Side_Part_Extracted1)$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Anything else the export adds. Driven so an unexpected carrier
+        is not silently ignored.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 1
+    ignoreCase: 0
+    settings:
+      selectionMode: 
+      primaryBias: 0.5
+      triggerDistribution: SquaredIn
+      bandOverlap: 0.5
+      loudnessScaling: 
+      loudnessMetric: 
+      loudnessFloorDb: 0
+      loudnessCeilingDb: 0
+    region: inherit
+  oneClick:
+    familyId: cc.hd
+    characterId: GuideDirect87

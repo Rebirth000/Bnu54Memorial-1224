@@ -1,0 +1,421 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e008f9e52823acd41bcf08041685a4d1, type: 3}
+  m_Name: facecue_eyes_rig_map_cc.hd_GuideCC5.oneclick
+  m_EditorClassIdentifier: Firecrest.FaceCue::Firecrest.Systems.FaceCue.EyesRigMapAsset
+  data:
+    version: 1
+    rigId: cc.hd-eyes
+    displayName: Character Creator CC5 - HD Eyes
+    recipes:
+    - name: blink
+      displayName: 
+      components:
+      - name: Lids
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Eye_Blink_L
+          shapeRight: Eye_Blink_R
+          region: inherit
+          sourceRecipeEntryId: e.blink.Lids.blink
+        region: inherit
+      - name: SurroundingLids
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 0.2
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Eye_Squint_Inner_L
+          shapeRight: Eye_Squint_Inner_R
+          region: inherit
+          sourceRecipeEntryId: e.blink.SurroundingLids.squintInner
+        - shape: 
+          weight: 0.2
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Eye_LowerLid_Up_L
+          shapeRight: Eye_LowerLid_Up_R
+          region: inherit
+          sourceRecipeEntryId: e.blink.SurroundingLids.lowerLidUp
+        region: inherit
+      - name: Cheek
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Eye_Cheek_Raise_L
+          shapeRight: Eye_Cheek_Raise_R
+          region: inherit
+          sourceRecipeEntryId: e.blink.Cheek.cheekRaise
+        region: inherit
+      entries: []
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: look_down
+      displayName: 
+      components:
+      - name: LidFollow
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 0.3
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Eye_Blink_L
+          shapeRight: Eye_Blink_R
+          region: inherit
+          sourceRecipeEntryId: e.look_down.LidFollow.blink
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: C_BlinkL_LookUpL
+          shapeRight: C_BlinkR_LookUpR
+          region: inherit
+          sourceRecipeEntryId: e.look_down.LidFollow.cBlinkLLookUp
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: C_CheekRaiseL_SquintInnerL
+          shapeRight: C_CheekRaiseR_SquintInnerR
+          region: inherit
+          sourceRecipeEntryId: e.look_down.LidFollow.cCheekRaiseLSquintInner
+        region: inherit
+      entries: []
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: look_in
+      displayName: 
+      components:
+      - name: Brow
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 0.2
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Brow_Raise_In_L
+          shapeRight: Brow_Raise_In_R
+          region: inherit
+          sourceRecipeEntryId: e.look_in.Brow.raiseIn
+        region: inherit
+      - name: LidReflex
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: C_BlinkL_LookLeftL
+          shapeRight: C_BlinkR_LookRightR
+          region: inherit
+          sourceRecipeEntryId: e.look_in.LidReflex.cBlinkLLookLeft
+        region: inherit
+      entries: []
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: look_out
+      displayName: 
+      components:
+      - name: Brow
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 0.2
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Brow_Raise_Outer_L
+          shapeRight: Brow_Raise_Outer_R
+          region: inherit
+          sourceRecipeEntryId: e.look_out.Brow.raiseOuter
+        region: inherit
+      - name: LidReflex
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 0.4
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: C_BlinkL_CheekRaiseL
+          shapeRight: C_BlinkR_CheekRaiseR
+          region: inherit
+          sourceRecipeEntryId: e.look_out.LidReflex.cBlinkLCheekRaise
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: C_BlinkL_LookRightL
+          shapeRight: C_BlinkR_LookLeftR
+          region: inherit
+          sourceRecipeEntryId: e.look_out.LidReflex.cBlinkLLookRight
+        region: inherit
+      entries: []
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: look_up
+      displayName: 
+      components:
+      - name: Brow
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 0.25
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Brow_Raise_Outer_L
+          shapeRight: Brow_Raise_Outer_R
+          region: inherit
+          sourceRecipeEntryId: e.look_up.Brow.raiseOuter
+        - shape: 
+          weight: 0.5
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Brow_Raise_In_L
+          shapeRight: Brow_Raise_In_R
+          region: inherit
+          sourceRecipeEntryId: e.look_up.Brow.raiseIn
+        region: inherit
+      - name: LidFollow
+        enabled: 1
+        description: 
+        entries:
+        - shape: 
+          weight: 0.2
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: C_BlinkL_LookDownL
+          shapeRight: C_BlinkR_LookDownR
+          region: inherit
+          sourceRecipeEntryId: e.look_up.LidFollow.cBlinkLLookDown
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: C_BlinkL_LookLeftL
+          shapeRight: C_BlinkR_LookRightR
+          region: inherit
+          sourceRecipeEntryId: e.look_up.LidFollow.cBlinkLLookLeft
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: C_BlinkL_SquintInnerL
+          shapeRight: C_BlinkR_SquintInnerR
+          region: inherit
+          sourceRecipeEntryId: e.look_up.LidFollow.cBlinkLSquintInner
+        - shape: 
+          weight: 1
+          specificRenderers: []
+          mode: PerSide
+          shapeLeft: Eye_Squint_Inner_L
+          shapeRight: Eye_Squint_Inner_R
+          region: inherit
+          sourceRecipeEntryId: e.look_up.LidFollow.squintInner
+        region: inherit
+      entries: []
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: squint
+      displayName: 
+      components: []
+      entries:
+      - shape: 
+        weight: 1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Eye_Squint_Inner_L
+        shapeRight: Eye_Squint_Inner_R
+        region: inherit
+        sourceRecipeEntryId: e.squint.Squint.squintInner
+      - shape: 
+        weight: 0.5
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: C_BlinkR_SquintInnerR_CheekRaiseR
+        shapeRight: C_BlinkL_SquintInnerL_CheekRaiseL
+        region: inherit
+        sourceRecipeEntryId: e.squint.Squint.cBlinkRSquintInnerRCheekRaise
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: pupil_dilation
+      displayName: 
+      components: []
+      entries:
+      - shape: 
+        weight: 1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Eye_Pupil_Wide_L
+        shapeRight: Eye_Pupil_Wide_R
+        region: inherit
+        sourceRecipeEntryId: e.pupil_dilation.Squint.pupilWide
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: pupil_constriction
+      displayName: 
+      components: []
+      entries: []
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    rendererGroups:
+    - id: face
+      pattern: ^CC_Base_Body$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Face + body carrier. The primary mesh, the only one with Merged_Open_Mouth.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: eyes
+      pattern: ^CC_Base_(EyeOcclusion|TearLine)$|Eyelash|Lash
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Eye occlusion, tear line, lashes. Carry the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: brows
+      pattern: Brow
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Brow mesh. Carries the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: others
+      pattern: ^(Boxers|Canvas_shoes|CC_Base_Eye|CC_Base_Teeth|CC_Base_Tongue|Layered_sweater|Rocker_Jeans|Side_Part|Side_Part_Extracted1)$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Anything else the export adds. Driven so an unexpected carrier
+        is not silently ignored.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 1
+    ignoreCase: 0
+    settings:
+      selectionMode: 
+      primaryBias: 0.5
+      triggerDistribution: SquaredIn
+      bandOverlap: 0.5
+      loudnessScaling: 
+      loudnessMetric: 
+      loudnessFloorDb: 0
+      loudnessCeilingDb: 0
+    region: inherit
+  oneClick:
+    familyId: cc.hd
+    characterId: GuideCC5

@@ -1,0 +1,1328 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f82ea082c0006694fabf63b661fa2ab1, type: 3}
+  m_Name: facecue_speech_viseme_rig_map_cc.hd_GuideCC5.oneclick
+  m_EditorClassIdentifier: Firecrest.FaceCue::Firecrest.Systems.FaceCue.VisemeRigMapAsset
+  data:
+    version: 1
+    rigId: cc.hd-viseme
+    displayName: Character Creator CC5 - HD Viseme
+    recipes:
+    - name: f
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.05
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.f.jaw.jawOpen
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.f.lip.upperLipRaise
+      - shape: 
+        weight: 0.5
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Bite_L
+        shapeRight: Mouth_LowerLip_Bite_R
+        region: inherit
+        sourceRecipeEntryId: cmp.f.lip.lowerLipBite
+      - shape: 
+        weight: 0.8
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Thick_DL
+        shapeRight: Mouth_Lips_Thick_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.f.lip.lipsThickD
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Corner_Sharpen_DL
+        shapeRight: Mouth_Corner_Sharpen_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.f.lip.cornerSharpenD
+      - shape: 
+        weight: 0.35
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: C_PressDL_JawOpen
+        shapeRight: C_PressDR_JawOpen
+        region: inherit
+        sourceRecipeEntryId: cmp.f.lip.cPressDLJawOpen
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Press_L
+        shapeRight: Mouth_Lips_Press_R
+        region: inherit
+        sourceRecipeEntryId: cmp.f.lip.lipsPress
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Dimple_L
+        shapeRight: Mouth_Dimple_R
+        region: inherit
+        sourceRecipeEntryId: cmp.f.lip.dimple
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: t
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.05
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.t.jaw.jawOpen
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.t.lip.lowerLipDepress
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.t.lip.upperLipRaise
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Dimple_L
+        shapeRight: Mouth_Dimple_R
+        region: inherit
+        sourceRecipeEntryId: cmp.t.lip.dimple
+      - shape: Tongue_Tip_Up
+        weight: 0.5
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.t.tongue.tipUp
+      - shape: Tongue_Wide
+        weight: 0.5
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.t.tongue.wide
+      - shape: Tongue_Bend_Up
+        weight: 0.4
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.t.tongue.bendUp
+      - shape: Tongue_Out
+        weight: 0.2
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.t.tongue.out
+      - shape: Tongue_Thick
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.t.tongue.thick
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: th
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.15
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.th.jaw.jawOpen
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.th.lip.lowerLipDepress
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.th.lip.upperLipRaise
+      - shape: Tongue_Up
+        weight: 0.17
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.th.tongue.up
+      - shape: Tongue_Out
+        weight: 0.25
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.th.tongue.out
+      - shape: Tongue_Wide
+        weight: 0.30000055
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.th.tongue.wide
+      - shape: Tongue_Thin
+        weight: 0.5
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.th.tongue.thin
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: oh
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.35
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.oh.jaw.jawOpen
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_DL
+        shapeRight: Mouth_Funnel_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.oh.lip.funnelD
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_UL
+        shapeRight: Mouth_Funnel_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.oh.lip.funnelU
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_UL
+        shapeRight: Mouth_Lips_Purse_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.oh.lip.lipsPurseU
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_DL
+        shapeRight: Mouth_Lips_Purse_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.oh.lip.lipsPurseD
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Towards_Teeth_L
+        shapeRight: Mouth_UpperLip_Towards_Teeth_R
+        region: inherit
+        sourceRecipeEntryId: cmp.oh.lip.upperLipTowardsTeeth
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Towards_Teeth_L
+        shapeRight: Mouth_LowerLip_Towards_Teeth_R
+        region: inherit
+        sourceRecipeEntryId: cmp.oh.lip.lowerLipTowardsTeeth
+      - shape: Tongue_In
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.oh.tongue.in
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: ee
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.08
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.ee.jaw.jawOpen
+      - shape: 
+        weight: 0.02
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.ee.lip.upperLipRaise
+      - shape: 
+        weight: 0.25
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.ee.lip.lowerLipDepress
+      - shape: 
+        weight: 0.85
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Dimple_L
+        shapeRight: Mouth_Dimple_R
+        region: inherit
+        sourceRecipeEntryId: cmp.ee.lip.dimple
+      - shape: Tongue_Up
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.ee.tongue.up
+      - shape: Tongue_Bend_Down
+        weight: 0.2
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.ee.tongue.bendDown
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: aa
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.55
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.aa.jaw.jawOpen
+      - shape: 
+        weight: 0.106
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.aa.lip.lowerLipDepress
+      - shape: 
+        weight: 0.02
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.aa.lip.upperLipRaise
+      - shape: 
+        weight: 0.089
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_DL
+        shapeRight: Mouth_Funnel_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.aa.lip.funnelD
+      - shape: 
+        weight: 0.119
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_UL
+        shapeRight: Mouth_Funnel_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.aa.lip.funnelU
+      - shape: 
+        weight: 0.086
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_UL
+        shapeRight: Mouth_Lips_Purse_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.aa.lip.lipsPurseU
+      - shape: 
+        weight: 0.101
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_DL
+        shapeRight: Mouth_Lips_Purse_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.aa.lip.lipsPurseD
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: closed
+      displayName: 
+      components: []
+      entries:
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Bite_L
+        shapeRight: Mouth_UpperLip_Bite_R
+        region: inherit
+        sourceRecipeEntryId: cmp.closed.lip.upperLipBite
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Bite_L
+        shapeRight: Mouth_LowerLip_Bite_R
+        region: inherit
+        sourceRecipeEntryId: cmp.closed.lip.lowerLipBite
+      - shape: 
+        weight: 0.15
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Towards_Teeth_L
+        shapeRight: Mouth_LowerLip_Towards_Teeth_R
+        region: inherit
+        sourceRecipeEntryId: cmp.closed.lip.lowerLipTowardsTeeth
+      - shape: 
+        weight: 0.15
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Towards_Teeth_L
+        shapeRight: Mouth_UpperLip_Towards_Teeth_R
+        region: inherit
+        sourceRecipeEntryId: cmp.closed.lip.upperLipTowardsTeeth
+      - shape: 
+        weight: 0.7
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Thin_Inward_DL
+        shapeRight: Mouth_Lips_Thin_Inward_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.closed.lip.lipsThinInwardD
+      - shape: 
+        weight: 0.7
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Thin_Inward_UL
+        shapeRight: Mouth_Lips_Thin_Inward_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.closed.lip.lipsThinInwardU
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: r
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.r.jaw.jawOpen
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_DL
+        shapeRight: Mouth_Funnel_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.r.lip.funnelD
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_UL
+        shapeRight: Mouth_Lips_Purse_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.r.lip.lipsPurseU
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_DL
+        shapeRight: Mouth_Lips_Purse_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.r.lip.lipsPurseD
+      - shape: 
+        weight: 0.4
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_UL
+        shapeRight: Mouth_Funnel_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.r.lip.funnelU
+      - shape: 
+        weight: 0.15
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Towards_Teeth_L
+        shapeRight: Mouth_UpperLip_Towards_Teeth_R
+        region: inherit
+        sourceRecipeEntryId: cmp.r.lip.upperLipTowardsTeeth
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Towards_Teeth_L
+        shapeRight: Mouth_LowerLip_Towards_Teeth_R
+        region: inherit
+        sourceRecipeEntryId: cmp.r.lip.lowerLipTowardsTeeth
+      - shape: Tongue_Tip_Up
+        weight: 0.8
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.r.tongue.tipUp
+      - shape: Tongue_Press
+        weight: 0.7
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.r.tongue.press
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: standby
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.05
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.standby.jaw.jawOpen
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Sticky_L_Ph2
+        shapeRight: Mouth_Lips_Sticky_R_Ph2
+        region: inherit
+        sourceRecipeEntryId: cmp.standby.lip.lipsStickyLPh2
+      - shape: Tongue_In
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.standby.tongue.in
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: eh
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.4
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.eh.jaw.jawOpen
+      - shape: 
+        weight: 0.067
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.eh.lip.upperLipRaise
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.eh.lip.lowerLipDepress
+      - shape: 
+        weight: 0.4
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Dimple_L
+        shapeRight: Mouth_Dimple_R
+        region: inherit
+        sourceRecipeEntryId: cmp.eh.lip.dimple
+      - shape: 
+        weight: 0
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Corner_Depress_L
+        shapeRight: Mouth_Corner_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.eh.lip.cornerDepress
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: k
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.15
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.k.jaw.jawOpen
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.k.lip.lowerLipDepress
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.k.lip.upperLipRaise
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Dimple_L
+        shapeRight: Mouth_Dimple_R
+        region: inherit
+        sourceRecipeEntryId: cmp.k.lip.dimple
+      - shape: Tongue_Wide
+        weight: 0.8
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.k.tongue.wide
+      - shape: Tongue_Thick
+        weight: 0.8
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.k.tongue.thick
+      - shape: Tongue_Up
+        weight: 0.1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.k.tongue.up
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: n
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.025
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.n.jaw.jawOpen
+      - shape: 
+        weight: 0.4
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Nose_Nostril_Dilate_L
+        shapeRight: Nose_Nostril_Dilate_R
+        region: inherit
+        sourceRecipeEntryId: cmp.n.jaw.nostrilDilate
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.n.lip.lowerLipDepress
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.n.lip.upperLipRaise
+      - shape: Tongue_Tip_Up
+        weight: 0.8
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.n.tongue.tipUp
+      - shape: Tongue_Wide
+        weight: 0.8
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.n.tongue.wide
+      - shape: Tongue_Bend_Up
+        weight: 0.4
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.n.tongue.bendUp
+      - shape: Tongue_Thick
+        weight: 0.8
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.n.tongue.thick
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: oo
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.2
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.jaw.jawOpen
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_DL
+        shapeRight: Mouth_Funnel_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.lip.funnelD
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_UL
+        shapeRight: Mouth_Funnel_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.lip.funnelU
+      - shape: 
+        weight: 0.8
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_UL
+        shapeRight: Mouth_Lips_Purse_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.lip.lipsPurseU
+      - shape: 
+        weight: 0.8
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_DL
+        shapeRight: Mouth_Lips_Purse_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.lip.lipsPurseD
+      - shape: 
+        weight: 0.5
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Towards_Teeth_L
+        shapeRight: Mouth_UpperLip_Towards_Teeth_R
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.lip.upperLipTowardsTeeth
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Towards_Teeth_L
+        shapeRight: Mouth_LowerLip_Towards_Teeth_R
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.lip.lowerLipTowardsTeeth
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Push_UL
+        shapeRight: Mouth_Lips_Push_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.lip.lipsPushU
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Push_DL
+        shapeRight: Mouth_Lips_Push_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.lip.lipsPushD
+      - shape: Tongue_In
+        weight: 1
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.oo.tongue.in
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: s
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.025
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.s.jaw.jawOpen
+      - shape: 
+        weight: 0.15
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.s.lip.lowerLipDepress
+      - shape: 
+        weight: 0.7
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Dimple_L
+        shapeRight: Mouth_Dimple_R
+        region: inherit
+        sourceRecipeEntryId: cmp.s.lip.dimple
+      - shape: 
+        weight: 0.15
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.s.lip.upperLipRaise
+      - shape: Tongue_Roll
+        weight: 0.5
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.s.tongue.roll
+      - shape: Tongue_Up
+        weight: 0.2
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.s.tongue.up
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: sh
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.03
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.jaw.jawOpen
+      - shape: 
+        weight: 0.3
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_UL
+        shapeRight: Mouth_Funnel_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.lip.funnelU
+      - shape: 
+        weight: 0.3
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_DL
+        shapeRight: Mouth_Funnel_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.lip.funnelD
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_DL
+        shapeRight: Mouth_Lips_Purse_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.lip.lipsPurseD
+      - shape: 
+        weight: 0.6
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_UL
+        shapeRight: Mouth_Lips_Purse_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.lip.lipsPurseU
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.lip.upperLipRaise
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.lip.lowerLipDepress
+      - shape: Tongue_Roll
+        weight: 0.6
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.tongue.roll
+      - shape: Tongue_Up
+        weight: 0.2
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.sh.tongue.up
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: extraRounding
+      displayName: 
+      components: []
+      entries:
+      - shape: 
+        weight: 0.3
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_UL
+        shapeRight: Mouth_Lips_Purse_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.extraRounding.lip.lipsPurseU
+      - shape: 
+        weight: 0.3
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_DL
+        shapeRight: Mouth_Lips_Purse_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.extraRounding.lip.lipsPurseD
+      - shape: 
+        weight: 0.4
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Towards_DL
+        shapeRight: Mouth_Lips_Towards_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.extraRounding.lip.lipsTowardsD
+      - shape: 
+        weight: 0.4
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Towards_UL
+        shapeRight: Mouth_Lips_Towards_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.extraRounding.lip.lipsTowardsU
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: ah
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.4
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.ah.jaw.jawOpen
+      - shape: 
+        weight: 0.053
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_LowerLip_Depress_L
+        shapeRight: Mouth_LowerLip_Depress_R
+        region: inherit
+        sourceRecipeEntryId: cmp.ah.lip.lowerLipDepress
+      - shape: 
+        weight: 0.01
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_UpperLip_Raise_L
+        shapeRight: Mouth_UpperLip_Raise_R
+        region: inherit
+        sourceRecipeEntryId: cmp.ah.lip.upperLipRaise
+      - shape: 
+        weight: 0.044
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_DL
+        shapeRight: Mouth_Funnel_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.ah.lip.funnelD
+      - shape: 
+        weight: 0.059
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Funnel_UL
+        shapeRight: Mouth_Funnel_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.ah.lip.funnelU
+      - shape: 
+        weight: 0.043
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_UL
+        shapeRight: Mouth_Lips_Purse_UR
+        region: inherit
+        sourceRecipeEntryId: cmp.ah.lip.lipsPurseU
+      - shape: 
+        weight: 0.051
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Mouth_Lips_Purse_DL
+        shapeRight: Mouth_Lips_Purse_DR
+        region: inherit
+        sourceRecipeEntryId: cmp.ah.lip.lipsPurseD
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: extraOpenness
+      displayName: 
+      components: []
+      entries:
+      - shape: Jaw_Open
+        weight: 0.075
+        specificRenderers: []
+        mode: 
+        shapeLeft: 
+        shapeRight: 
+        region: inherit
+        sourceRecipeEntryId: cmp.extraOpenness.jaw.jawOpen
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: neutral
+      displayName: 
+      components: []
+      entries: []
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    rendererGroups:
+    - id: face
+      pattern: ^CC_Base_Body$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Face + body carrier. The primary mesh, the only one with Merged_Open_Mouth.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: eyes
+      pattern: ^CC_Base_(EyeOcclusion|TearLine)$|Eyelash|Lash
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Eye occlusion, tear line, lashes. Carry the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: brows
+      pattern: Brow
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Brow mesh. Carries the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: others
+      pattern: ^(Boxers|Canvas_shoes|CC_Base_Eye|CC_Base_Teeth|CC_Base_Tongue|Layered_sweater|Rocker_Jeans|Side_Part|Side_Part_Extracted1)$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Anything else the export adds. Driven so an unexpected carrier
+        is not silently ignored.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 1
+    ignoreCase: 0
+    settings:
+      selectionMode: 
+      primaryBias: 0.5
+      triggerDistribution: SquaredIn
+      bandOverlap: 0.5
+      loudnessScaling: 
+      loudnessMetric: 
+      loudnessFloorDb: 0
+      loudnessCeilingDb: 0
+    region: inherit
+  oneClick:
+    familyId: cc.hd
+    characterId: GuideCC5

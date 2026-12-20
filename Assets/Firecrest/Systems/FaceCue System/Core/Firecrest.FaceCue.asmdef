@@ -1,0 +1,20 @@
+{
+    "name": "Firecrest.FaceCue",
+    "rootNamespace": "Firecrest.Systems.FaceCue",
+    "references": [
+        "Firecrest.FaceCue.Kernels",
+        "Firecrest.FaceCue.Solve",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
+        "Unity.Timeline"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

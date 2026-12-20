@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cea9262ae2c64d4e8e2f5e492dcde4c, type: 3}
+  m_Name: facecue_prosody_rig_map_cc.hd_GuideCC5.oneclick
+  m_EditorClassIdentifier: Firecrest.FaceCue::Firecrest.Systems.FaceCue.ProsodyRigMapAsset
+  data:
+    version: 1
+    rigId: cc.hd-prosody
+    displayName: Character Creator CC5 - HD Prosody
+    recipes:
+    - name: raise
+      displayName: 
+      components: []
+      entries:
+      - shape: 
+        weight: 0.5
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Brow_Raise_In_L
+        shapeRight: Brow_Raise_In_R
+        region: inherit
+        sourceRecipeEntryId: pros.raise.brow.raiseIn
+      - shape: 
+        weight: 0.1
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Brow_Raise_Outer_L
+        shapeRight: Brow_Raise_Outer_R
+        region: inherit
+        sourceRecipeEntryId: pros.raise.brow.raiseOuter
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: dip
+      displayName: 
+      components: []
+      entries:
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Brow_Down_L
+        shapeRight: Brow_Down_R
+        region: inherit
+        sourceRecipeEntryId: pros.dip.brow.down
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    - name: furrow
+      displayName: 
+      components: []
+      entries:
+      - shape: 
+        weight: 0.7
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Brow_Lateral_L
+        shapeRight: Brow_Lateral_R
+        region: inherit
+        sourceRecipeEntryId: pros.furrow.brow.lateral
+      - shape: 
+        weight: 0.2
+        specificRenderers: []
+        mode: PerSide
+        shapeLeft: Brow_Raise_Outer_L
+        shapeRight: Brow_Raise_Outer_R
+        region: inherit
+        sourceRecipeEntryId: pros.furrow.brow.raiseOuter
+      settings:
+        amplitudeFloor: 0
+        amplitudeCeiling: 0
+        responseCurve: 
+        curveData:
+          keys: []
+        smoothingMode: 
+        smoothing: 0
+        attack: 0
+        release: 0
+      region: inherit
+    rendererGroups:
+    - id: face
+      pattern: ^CC_Base_Body$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Face + body carrier. The primary mesh, the only one with Merged_Open_Mouth.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: eyes
+      pattern: ^CC_Base_(EyeOcclusion|TearLine)$|Eyelash|Lash
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Eye occlusion, tear line, lashes. Carry the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: brows
+      pattern: Brow
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Brow mesh. Carries the replicated face morphs.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 0
+    - id: others
+      pattern: ^(Boxers|Canvas_shoes|CC_Base_Eye|CC_Base_Teeth|CC_Base_Tongue|Layered_sweater|Rocker_Jeans|Side_Part|Side_Part_Extracted1)$
+      contentPattern: 
+      defaultOn: 1
+      locked: 0
+      description: Anything else the export adds. Driven so an unexpected carrier
+        is not silently ignored.
+      color: 
+      blendshapePrefixMode: AutoFamily
+      blendshapePrefixPatterns: []
+      blendshapePrefixFamilyId: cc.hd
+      blendshapeSuffixPatterns: []
+      matchesUnmatched: 1
+    ignoreCase: 0
+    settings:
+      selectionMode: 
+      primaryBias: 0.5
+      triggerDistribution: SquaredIn
+      bandOverlap: 0.5
+      loudnessScaling: 
+      loudnessMetric: 
+      loudnessFloorDb: 0
+      loudnessCeilingDb: 0
+    region: inherit
+  oneClick:
+    familyId: cc.hd
+    characterId: GuideCC5

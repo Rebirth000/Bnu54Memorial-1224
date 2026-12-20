@@ -1,0 +1,461 @@
+{
+  "manifest_version": 2,
+  "manifest_notes": "Recognizer model bundle manifest consumed by the Unity Editor PhonemeCue baker. Recognizers reference model_packs by id, so multiple recognizers can ride one trunk (charsiu free-decode + charsiu_forced_en over charsiu_en_w2v2_fc_10ms, and lv60 + lv60_forced_greek_cv + lv60_forced_de_cv + ... over lv60_w2v2). Cache layout is keyed by pack id so the trunk lands on disk once. Vocabs and per-language lexicons ship as embedded resources in the Sentis assembly, not as download artifacts, so only model.onnx URLs live in the manifest. A recognizer may set 'model_pack_overrides' to ride a different trunk per language (the override map keys an ISO language code to the pack id, falling back to 'model_pack' when no override is present). A recognizer may set 'display_name_overrides' (mirrors model_pack_overrides shape, drives user-friendly dropdown labels) and 'order' (optional int dropdown sort key, lower = higher in list, absent = sorts to end alphabetically). Convention for order: 10 for the language's production-default transcript decoder, 20 for fallback transcript decoders (e.g. multilingual), 30 for free decoders. A pack may hold multiple files (a 'files' array, each file an url/sha256/size_bytes/filename) for seq2seq models that ship as more than one .onnx, and a per-recognizer 'g2p_pack' field naming a second pack that holds the recognizer's G2P model (alongside 'model_pack' for the acoustic trunk). The two-model recognizer lv60_charsiu_g2p rides lv60_w2v2 (acoustic) + charsiu_g2p_byt5_small_100 (byT5 G2P, encoder+decoder).",
+  "model_packs": {
+    "lv60_w2v2": {
+      "display_name": "Multilingual Transcript Decoder",
+      "release_tag": "v0.1.0",
+      "model": {
+        "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.1.0/model.onnx",
+        "sha256": "9cfa0c28f6733af9745078309956a352da7cc22b198b1080f2092e69ae15c23d",
+        "size_bytes": 1263969806,
+        "filename": "model.onnx"
+      }
+    },
+    "charsiu_en_w2v2_fc_10ms": {
+      "display_name": "English Free Decoder",
+      "release_tag": "v0.2.0",
+      "model": {
+        "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.2.0/model.onnx",
+        "sha256": "eff649940d16cd39966f4e292b8d8d16f022d9f49ed198784261fc5657f48620",
+        "size_bytes": 377940158,
+        "filename": "model.onnx"
+      }
+    },
+    "charsiu_zh_xlsr_fc_10ms": {
+      "display_name": "Mandarin Chinese Free Decoder",
+      "release_tag": "v0.3.0",
+      "model": {
+        "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.3.0/model.onnx",
+        "sha256": "567bd55bcff77f46d6717ea6a4df320ec4d94db05b141faaf5c3f5f2d382478d",
+        "size_bytes": 1263223606,
+        "filename": "model.onnx"
+      }
+    },
+    "japanese_hubert_base_phoneme_ctc_v4": {
+      "display_name": "Japanese Free Decoder",
+      "release_tag": "v0.4.0",
+      "model": {
+        "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.4.0/model.onnx",
+        "sha256": "e42885cda83ffc27bea7d86f5564ac60236629e3c9fb6561623985f4eb953ffc",
+        "size_bytes": 377948156,
+        "filename": "model.onnx"
+      }
+    },
+    "korean_slplab_xlsr_phone_ctc": {
+      "display_name": "Korean Free Decoder",
+      "release_tag": "v0.5.0",
+      "model": {
+        "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.5.0/model.onnx",
+        "sha256": "4f72bb9ec2e77adde67a233037b6e51b7b500ec7506eb825785a5f3add52fdaa",
+        "size_bytes": 1262547103,
+        "filename": "model.onnx"
+      }
+    },
+    "charsiu_g2p_byt5_small_100": {
+      "display_name": "Multilingual Phonemizer",
+      "release_tag": "v0.6.1",
+      "files": [
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.6.0/encoder.onnx",
+          "sha256": "c103c987594eca5e5e123254531ebcacd4a5346e43ec2f99dba84054cfdcd6df",
+          "size_bytes": 870844640,
+          "filename": "encoder.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.6.0/decoder.onnx",
+          "sha256": "7dbe00fef3484081158e241fe7bea00c1643d011d5ff6bfaf84989ebd464f8d0",
+          "size_bytes": 330334089,
+          "filename": "decoder.onnx"
+        }
+      ]
+    },
+    "asr_transcript_v1": {
+      "display_name": "Multilingual ASR Transcript Generator",
+      "release_tag": "v0.8.1",
+      "files": [
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.7.0/encoder.onnx",
+          "sha256": "22759530c74392f9bbff1536e71ea366612c9c44ba9a0201e9352e9ffd43a057",
+          "size_bytes": 1274481440,
+          "filename": "encoder.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.8.1/cross_kv.onnx",
+          "sha256": "463385ab28d1070c3bcb02717051e76a78bf583a952d564434800038b1ce428e",
+          "size_bytes": 157344,
+          "filename": "cross_kv.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.8.1/decoder_any.onnx",
+          "sha256": "7e68ecb944d96480854db8d83691e065a4c3605f714bc09c8ac1144db73c6cab",
+          "size_bytes": 955219,
+          "filename": "decoder_any.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.8.0/kv_weights.bin",
+          "sha256": "f5ab39e3343729caeb656c227bb17a722cb64e932e430ca898afb77283489a58",
+          "size_bytes": 1945820160,
+          "filename": "kv_weights.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.7.0/mel_filters.bin",
+          "sha256": "aff2cebdba970139c6de8abfc2bba4f8c52168d07ff7cf017af09645e5cee65b",
+          "size_bytes": 205824,
+          "filename": "mel_filters.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.7.0/decode_vocab.bin",
+          "sha256": "cde4c444ab0d3973a01717739af02fadc0b22de46bb91e053a992a1a931c5d88",
+          "size_bytes": 410793,
+          "filename": "decode_vocab.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.8.1/config.json",
+          "sha256": "4cf00f95c78459b7118673b213d81066a0fc805fe22a50bbcb62e79581063d02",
+          "size_bytes": 5548,
+          "filename": "config.json"
+        }
+      ],
+      "retired_files": [
+        {
+          "filename": "decoder_init.onnx",
+          "sha256": "e36bf3851a64aacd5eb2271f9330eeb9e34029d19d263ebec0fdea448e5b17b0",
+          "size_bytes": 1080158
+        },
+        {
+          "filename": "decoder_with_past.onnx",
+          "sha256": "bf3f6c79a0e38510c4f16725f30d37ae2b594b7c0d33d55250a13a0397ff628c",
+          "size_bytes": 951223
+        }
+      ]
+    },
+    "asr_transcript_en_v1": {
+      "display_name": "English Specialized ASR Transcript Generator",
+      "release_tag": "v0.9.1",
+      "files": [
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.7.0/encoder.onnx",
+          "sha256": "22759530c74392f9bbff1536e71ea366612c9c44ba9a0201e9352e9ffd43a057",
+          "size_bytes": 1274481440,
+          "filename": "encoder.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.9.1/cross_kv.onnx",
+          "sha256": "907b815b9fdbc7d2633278329bf9e3d5a7badd7784d155b61827ac3525664b1b",
+          "size_bytes": 9833,
+          "filename": "cross_kv.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.9.1/decoder_any.onnx",
+          "sha256": "77801ef9687e0a5dac086b3ec3f6a1334a5881432ea2867ee127a0b422a382a9",
+          "size_bytes": 69543,
+          "filename": "decoder_any.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.9.1/kv_weights.bin",
+          "sha256": "7e9765ecb0cb7f311257c030bbd9515395807dbab74f58c2c6fa57f0c884db5b",
+          "size_bytes": 371650560,
+          "filename": "kv_weights.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.7.0/mel_filters.bin",
+          "sha256": "aff2cebdba970139c6de8abfc2bba4f8c52168d07ff7cf017af09645e5cee65b",
+          "size_bytes": 205824,
+          "filename": "mel_filters.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.7.0/decode_vocab.bin",
+          "sha256": "cde4c444ab0d3973a01717739af02fadc0b22de46bb91e053a992a1a931c5d88",
+          "size_bytes": 410793,
+          "filename": "decode_vocab.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v0.9.1/config.json",
+          "sha256": "710c4dc08193f3c496cd32226d8bd4ac2335919ac12f8aa73dc18e449fd752bf",
+          "size_bytes": 2281,
+          "filename": "config.json"
+        }
+      ],
+      "retired_files": [
+        {
+          "filename": "decoder_init.onnx",
+          "sha256": "acd0306014bc755f99c08373e4917e1ed1ae6f938cd3720f140d8f24e5bf49df",
+          "size_bytes": 371723993
+        },
+        {
+          "filename": "decoder_with_past.onnx",
+          "sha256": "87682661f67bac3a3f4af9e1588aba4f8e5c1ccee26f21703a64d4ceecbebfc0",
+          "size_bytes": 358600456
+        }
+      ]
+    },
+    "tts_v1": {
+      "display_name": "Voice Synthesis",
+      "release_tag": "v1.4.0",
+      "update_required": true,
+      "files": [
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/t3_decoder_kv.onnx",
+          "sha256": "004251108b3d9a872ae565b4bcdcbbf24c47f5f8b2c485b75c6c09b236fd8cc2",
+          "size_bytes": 2047786232,
+          "filename": "t3_decoder_kv.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/flow_to_mu.onnx",
+          "sha256": "623f392260744834efcdb0db898c7f7f6cedfbe7e02badc3ffc561695f02521f",
+          "size_bytes": 185790080,
+          "filename": "flow_to_mu.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/cfm_estimator.onnx",
+          "sha256": "2334d4915a8a87bf64ae19467be3a8f7e9da762f65eef9d8e5adcdf76b9f6173",
+          "size_bytes": 286322092,
+          "filename": "cfm_estimator.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/cfm_euler.onnx",
+          "sha256": "97f6878d6cf5ee90c0433560b40360b4d619e9e839d6afa6be85dae409b94215",
+          "size_bytes": 1983,
+          "filename": "cfm_euler.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.4.0/hift_vocoder_v1.4.0.onnx",
+          "sha256": "1771e66945b4411d832970f1ea980e42694dd578e5fac3f911fe759384dae8ed",
+          "size_bytes": 83489715,
+          "filename": "hift_vocoder_v1.4.0.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/voice_encoder.onnx",
+          "sha256": "e37b6df1372beffe96508f796f5c827d1f0d502ceca405754300718d4b209620",
+          "size_bytes": 5700052,
+          "filename": "voice_encoder.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/campplus_xvector.onnx",
+          "sha256": "a5463c81084c5e3c394e7b03f6575e0e1a434d6df37e31c81be80a41e4b6fa29",
+          "size_bytes": 29025075,
+          "filename": "campplus_xvector.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/s3tokenizer_quantize.onnx",
+          "sha256": "ab9e1c0dd63c9aef0785b5f7f86cb378105076bfce911733e114d8951befb38e",
+          "size_bytes": 496117648,
+          "filename": "s3tokenizer_quantize.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/t3_frontend.bin",
+          "sha256": "f4c3f3f7d348d6290fd52f707b7300da93ae4219508bf7c992bfefff02fac170",
+          "size_bytes": 130408448,
+          "filename": "t3_frontend.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/t3_frontend.json",
+          "sha256": "f6e4e5c7f7f1d8e20bd13414c48f49c53370addb8219a679f5fd6db96ae08051",
+          "size_bytes": 2846,
+          "filename": "t3_frontend.json"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/grapheme_mtl.json",
+          "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf",
+          "size_bytes": 69989,
+          "filename": "grapheme_mtl.json"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/builtin_voice.fcv1",
+          "sha256": "797872768e1f239a36161b42f272c09d3ef592c041cece92d30b20b354a12756",
+          "size_bytes": 103540,
+          "filename": "builtin_voice.fcv1"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/mel_s3gen_80_24k.bin",
+          "sha256": "eda280f8b39c295c9f9f9e4cda54b752d564b7abf3ecb41cbf336260675ccf73",
+          "size_bytes": 307528,
+          "filename": "mel_s3gen_80_24k.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/mel_ve_40_16k.bin",
+          "sha256": "1d803448ff597d32438a8274a4e85030194264ad735f3ac1daaaef933d2870fa",
+          "size_bytes": 32168,
+          "filename": "mel_ve_40_16k.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/mel_s3tok_128_16k.bin",
+          "sha256": "d105d27cb7e8b374b454ee5791197466e5ed7badb0fd57d2a0ea763cea4a9628",
+          "size_bytes": 102920,
+          "filename": "mel_s3tok_128_16k.bin"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/mel_kaldi_80_16k.bin",
+          "sha256": "2d4aa8d3bd537c203de2b8756a987ea745b68fbd52b9cf361d023fad614220a4",
+          "size_bytes": 82248,
+          "filename": "mel_kaldi_80_16k.bin"
+        }
+      ]
+    },
+    "tts_he_v1": {
+      "display_name": "Voice Synthesis - Hebrew Add-on",
+      "release_tag": "v1.0",
+      "files": [
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/dicta_menaked.onnx",
+          "sha256": "8964cf7963dd9889d630b35801087a73e2b547335abed9aac393f1cbf62a83bb",
+          "size_bytes": 611566758,
+          "filename": "dicta_menaked.onnx"
+        }
+      ]
+    },
+    "restore_v1": {
+      "display_name": "Voice Synthesis - Speech Restoration",
+      "release_tag": "v1.5.0",
+      "files": [
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.5.0/encoder.onnx",
+          "sha256": "f5472f88886a87188985e2e75ac89b37d1a5434d7c33801b8b4b8ea210b0f90b",
+          "size_bytes": 397885041,
+          "filename": "encoder.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.5.0/decoder.onnx",
+          "sha256": "619302aac98febe933985ed5b6fe72fd02dee92105ace965cee4ac50393a6da7",
+          "size_bytes": 104987840,
+          "filename": "decoder.onnx"
+        },
+        {
+          "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.0/mel_kaldi_80_16k.bin",
+          "sha256": "2d4aa8d3bd537c203de2b8756a987ea745b68fbd52b9cf361d023fad614220a4",
+          "size_bytes": 82248,
+          "filename": "mel_kaldi_80_16k.bin"
+        }
+      ]
+    },
+    "denoise_v1": {
+      "display_name": "Voice Synthesis - Creation Denoise Add-on",
+      "release_tag": "v1.2.0",
+      "model": {
+        "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.2.0/denoiser.onnx",
+        "sha256": "ceec9927999bfaba67bc64c1ea1f7cd8307bca6f895eb599146e71bb3de59fde",
+        "size_bytes": 288972940,
+        "filename": "denoiser.onnx"
+      }
+    },
+    "lid_v1": {
+      "display_name": "Cross-Language Detection",
+      "release_tag": "v1.3.0",
+      "model": {
+        "url": "https://github.com/kurisu-n/phoneme-cue-baker-models/releases/download/v1.3.0/voxlingua107_lid_v1.onnx",
+        "sha256": "7a919cb305517e226b1f5289d1bc611bba33212575928e7580290049d2628f89",
+        "size_bytes": 85920862,
+        "filename": "voxlingua107_lid_v1.onnx"
+      }
+    }
+  },
+  "recognizers": {
+    "lv60": {
+      "display_name": "Multilingual Transcript Decoder",
+      "order": 20,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    },
+    "lv60_free": {
+      "display_name": "Multilingual Free Decoder",
+      "order": 30,
+      "decode": "free",
+      "model_pack": "lv60_w2v2"
+    },
+    "lv60_charsiu_g2p": {
+      "display_name": "Multilingual Transcript Decoder",
+      "order": 20,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2",
+      "g2p_pack": "charsiu_g2p_byt5_small_100"
+    },
+    "charsiu": {
+      "display_name": "Free Decoder",
+      "order": 30,
+      "decode": "free",
+      "model_pack": "charsiu_en_w2v2_fc_10ms",
+      "model_pack_overrides": {
+        "zh": "charsiu_zh_xlsr_fc_10ms"
+      }
+    },
+    "charsiu_forced_en": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "charsiu_en_w2v2_fc_10ms"
+    },
+    "charsiu_forced_zh": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "charsiu_zh_xlsr_fc_10ms"
+    },
+    "lv60_forced_greek_cv": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    },
+    "lv60_forced_es_cv": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    },
+    "lv60_forced_de_cv": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    },
+    "lv60_forced_fr_cv": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    },
+    "japanese_hubert_phoneme_ctc": {
+      "display_name": "Free Decoder",
+      "order": 30,
+      "decode": "free",
+      "model_pack": "japanese_hubert_base_phoneme_ctc_v4"
+    },
+    "lv60_forced_ja_cv": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    },
+    "lv60_forced_ru_cv": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    },
+    "lv60_forced_ko_cv": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    },
+    "korean_slplab_phoneme_ctc": {
+      "display_name": "Free Decoder",
+      "order": 30,
+      "decode": "free",
+      "model_pack": "korean_slplab_xlsr_phone_ctc"
+    },
+    "korean_slplab_forced": {
+      "display_name": "Transcript Decoder",
+      "order": 20,
+      "decode": "forced",
+      "model_pack": "korean_slplab_xlsr_phone_ctc"
+    },
+    "lv60_forced_pt_br_cv": {
+      "display_name": "Transcript Decoder",
+      "order": 10,
+      "decode": "forced",
+      "model_pack": "lv60_w2v2"
+    }
+  }
+}

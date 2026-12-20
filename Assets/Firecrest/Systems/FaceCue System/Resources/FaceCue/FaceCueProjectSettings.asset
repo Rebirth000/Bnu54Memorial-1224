@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e2304ca99ee8744d8f5c47e5a7037e3, type: 3}
+  m_Name: FaceCueProjectSettings
+  m_EditorClassIdentifier: Firecrest.FaceCue::Firecrest.Systems.FaceCue.FaceCueProjectSettings
+  _unityConstraintsAfterFaceCue: 0
+  _unityAudioAfterFaceCue: 0
+  _loadCueRegistriesInBackground: 1
+  _strictClipImportCheck: 1
+  _unreadableClips: 1
+  _followCaptureTime: 1
+  _languageOrder: []
+  _keepAddressablesLanguageLabels: 1
+  _voiceLanguageFollows: 0
+  _voiceLanguageTool: 
+  _toolLanguageMaps: []

@@ -1,0 +1,16 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.Articy",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.Articy",
+    "references": [
+        "Firecrest.FaceCue"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

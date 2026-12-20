@@ -1,0 +1,17 @@
+{
+    "name": "Firecrest.FaceCue.Integrations.Naninovel",
+    "rootNamespace": "Firecrest.Systems.FaceCue.Integrations.Naninovel",
+    "references": [
+        "Firecrest.FaceCue",
+        "Elringus.Naninovel.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
