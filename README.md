@@ -23,5 +23,3 @@
 - **语音识别**　填写百炼地域和工作空间 ID。识别密钥留空时复用语音合成密钥。
 - **AI 回答**　选择 DeepSeek 官方或阿里云百炼，填写对应服务的 API Key。
 - **语音合成**　填写自己的百炼 API Key，并允许应用使用麦克风。
-
-密钥保存在本机的 `Assets/Resources/GuideAI/GuideApiCredentials.asset`，已设为 Git 忽略。请勿公开此文件或包含密钥的构建包。
