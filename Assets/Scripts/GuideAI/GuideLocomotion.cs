@@ -27,6 +27,8 @@ namespace Bnu.GuideAI
         public PositionConstraint positionConstraint;
 
         [Header("Walking (world metres / seconds)")]
+        [Min(.1f), Tooltip("带路时的巡航速度（米/秒），不影响主动走近游客的速度。")]
+        public float tourSpeed = 2f;
         [Min(.02f)] public float stoppingDistance = .12f;
         [Min(.01f)] public float animationBlend = .15f;
         [Range(10, 70)] public float turnInPlaceAngle = 35;
@@ -53,6 +55,7 @@ namespace Bnu.GuideAI
 
         Animator animator;
         GuideFootPlacement feet;
+        GuideWalkPosture posture;
         NavMeshAgent agent;
         bool started, ownsControl, turning, finalFacing, facingPlayer;
         Vector3 playerFacingPosition;
@@ -72,6 +75,7 @@ namespace Bnu.GuideAI
         int nextCorner, walkEndCorner;
         bool visitorApproach;
         GuideWalkCycle gait;
+        float loopSpeed;
         bool WalkingClip => animationState == StartHash || animationState == LoopHash ||
             animationState == StopLeftHash || animationState == StopRightHash;
         Vector3[] routeCorners;
@@ -131,6 +135,7 @@ namespace Bnu.GuideAI
             float avatarScale = animator.humanScale * Mathf.Abs(transform.lossyScale.y);
             if (avatarScale <= 0) { Fail("Invalid guide scale."); return; }
             gait = new GuideWalkCycle(walkStart, walkLoop, walkStopLeft, walkStopRight, avatarScale);
+            loopSpeed = walkLoop.Length * avatarScale / walkLoop.clip.length;
             var filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
             if (!NavMesh.SamplePosition(transform.position, out var hit, endpointTolerance, filter) ||
                 Vector2.Distance(new Vector2(hit.position.x, hit.position.z), new Vector2(transform.position.x, transform.position.z)) > .03f)
@@ -138,6 +143,7 @@ namespace Bnu.GuideAI
 
             acquiredPosition = transform.position;
             feet = new GuideFootPlacement(animator);
+            posture = new GuideWalkPosture(animator);
             previousController = animator.runtimeAnimatorController;
             previousRootMotion = animator.applyRootMotion;
             previousCulling = animator.cullingMode;
@@ -320,6 +326,7 @@ namespace Bnu.GuideAI
         {
             feet?.Restore();
             RestoreWaitingHead();
+            posture?.Restore();
             if (!ownsControl || State == MotionState.Fault) return;
             if (!agent.enabled || !agent.isOnNavMesh) { Fail("Guide lost its road NavMesh."); return; }
             SetWalkSpeed(0);
@@ -440,11 +447,16 @@ namespace Bnu.GuideAI
             float dt = Time.deltaTime;
             if (dt <= 0) return;
             float remaining = LegRemaining();
-            float requested = gait.Advance(dt, remaining);
+            // Retime the whole gait, including the root travel curve. Keep real
+            // time for measured velocity, obstacle checks and visitor approaches.
+            float walkDt = dt;
+            if (!visitorApproach && tourSpeed > 0)
+                walkDt *= Mathf.Min(1.9f, tourSpeed / (loopSpeed * gait.Stride));
+            float requested = gait.Advance(walkDt, remaining);
             SyncWalk();
             // Consume only the small numerical remainder at the final sample.
             if (gait.Complete && Mathf.Abs(remaining - requested) < .015f) requested = remaining;
-            float travelled = MoveAlongRoad(requested);
+            float travelled = MoveAlongRoad(requested, walkDt);
             if (!RecordWalkProgress(requested, travelled, dt) || !gait.Complete) return;
             if (nextCorner == walkEndCorner && Planar(routeCorners[nextCorner] - agent.nextPosition).sqrMagnitude <= .000225f)
                 nextCorner++;
@@ -471,7 +483,7 @@ namespace Bnu.GuideAI
             return false;
         }
 
-        float MoveAlongRoad(float distance)
+        float MoveAlongRoad(float distance, float walkDt)
         {
             float travelled = 0;
             bool steered = false;
@@ -493,7 +505,7 @@ namespace Bnu.GuideAI
                     // along the path itself. Consume only one turn budget per frame.
                     var heading = WalkHeading(left, direction);
                     transform.rotation = Quaternion.RotateTowards(transform.rotation,
-                        Quaternion.LookRotation(heading), steeringDegreesPerSecond * Time.deltaTime);
+                        Quaternion.LookRotation(heading), steeringDegreesPerSecond * walkDt);
                     steered = true;
                 }
                 float step = Mathf.Min(distance, left);
@@ -603,6 +615,7 @@ namespace Bnu.GuideAI
             if (!ownsControl || !animator.isHuman) return;
             bool walking = WalkingClip && HasDestination;
             feet.Apply(gait, walking, turning, walking ? routeCorners[walkEndCorner] : transform.position);
+            posture.Apply(gait, walking, animationBlend);
             // The last contact stays fixed through the fade to idle. Walking
             // owns both feet starting at its first sample.
             bool finishingTurn = !turning && turnDuration > 0 && turnElapsed >= turnDuration &&
@@ -731,6 +744,8 @@ namespace Bnu.GuideAI
             feet?.Restore();
             feet = null;
             RestoreWaitingHead();
+            posture?.Restore();
+            posture = null;
             headYaw = headYawVelocity = bodyTurnDelay = 0;
             wasFacingPlayer = headAxisReady = false;
             if (!ownsControl) return;

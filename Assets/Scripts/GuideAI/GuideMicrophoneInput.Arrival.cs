@@ -42,16 +42,17 @@ namespace Bnu.GuideAI
                 client = new GuideTextLlmClient(configuration);
                 var messages = new JArray {
                     new JObject { ["role"] = "system", ["content"] = GuidePersona.LoadRules() +
-                        (dialogue.UseModelExpressions
-                            ? "\n这是到站自动讲解。只调用一次answer，用sentences逐句返回，禁止导航行动、Markdown及后续阶段预告。到站介绍手势默认用auto，指向本展品时才用present_left或present_right。后续每句尽量不超过50字。" + GuideDialogue.FaceInstructions
-                            : "\n这是到站自动讲解。只输出可直接朗读的正文，禁止工具调用、导航行动、Markdown及后续阶段预告。后续每句尽量不超过50字。") +
+                        GuideDialogue.ResponseFormat +
+                        "\n这是到站自动讲解，action只能填answer。禁止导航行动、Markdown及后续阶段预告。后续每句尽量不超过50字。" +
+                        (dialogue.UseModelExpressions ? GuideDialogue.FaceInstructions +
+                            "到站介绍手势默认用auto，指向本展品时才用present_left或present_right。" : "") +
                         (string.IsNullOrEmpty(arrival.SpokenPrefix) ? "首句保留规定开头后立即用句号结束。" :
                             "这是中断后的续讲，不重复到站开头或已播内容，直接从未完成处继续。已播内容：" + arrival.SpokenPrefix) },
                     new JObject { ["role"] = "user", ["content"] = prompt }
                 };
                 preparedSpeech.Prepare();
                 var station = GetComponent<GuideStationRegistry>().Get(navigation.Protocol.Destination);
-                var sentences = dialogue.NewSentenceStream(false, Check, (piece, face, animation) =>
+                var sentences = dialogue.NewSentenceStream(Check, (piece, face, animation) =>
                 {
                     reply.AppendText(piece, face, animation);
                     Display(GuideCaptionEvent.TextDelta, piece);
@@ -62,24 +63,8 @@ namespace Bnu.GuideAI
                         { dialogue.OfferTextReply(reply); AcceptSegment(reply); }
                     }, reply.AddCaption);
                 }, string.IsNullOrEmpty(arrival.SpokenPrefix) ? station.ArrivalOpening : null);
-                if (dialogue.UseModelExpressions)
-                {
-                    var structured = new GuideStructuredReply(sentences.Append, answerOnly: true);
-                    var response = await client.StreamAsync(messages, dialogue.ChatTools(true), true, _ => Check(),
-                        textDeadline.Token, toolDelta: call =>
-                        { Check(); structured.Append(call.Name.ToString(), call.Arguments.ToString()); });
-                    Check();
-                    if (response.Calls.Length != 1 || response.Calls[0].Name.ToString() != "answer")
-                        throw new InvalidDataException("到站讲解只接受回答");
-                    structured.Finish("answer", response.Calls[0].Arguments.ToString());
-                }
-                else
-                {
-                    var response = await client.StreamAsync(messages, null, false, piece =>
-                    { Check(); sentences.Append(piece); }, textDeadline.Token);
-                    Check();
-                    if (response.Calls.Length != 0) throw new InvalidDataException("到站讲解返回意外工具调用");
-                }
+                await dialogue.StreamAnswerAsync(client, messages, Check, textDeadline.Token,
+                    sentences.Append, reply.ApplyOpening);
                 sentences.Finish();
                 await dialogue.RepairSentencesAsync(client, messages, sentences, Check, textDeadline.Token);
                 textDeadline.CancelAfter(Timeout.Infinite);

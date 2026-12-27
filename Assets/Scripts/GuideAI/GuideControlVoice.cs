@@ -2,12 +2,14 @@ using UnityEngine;
 
 namespace Bnu.GuideAI
 {
-    // Fixed, scene-validated outcomes only. An ordinary model sentence can never
+    // Fixed, validated outcomes only. An ordinary model sentence can never
     // select an audio asset. On a different voice or missing clip use live TTS.
     internal static class GuideControlVoice
     {
         internal static string Text(string id) => id switch
         {
+            "RepeatRequest" => "不好意思，我没听清您的问题，请麻烦再说一遍。",
+            "OffTopic" => "你好，我主要负责介绍北京师范大学。请不要询问无关问题。",
             "MayFourth" => "好的，这就带您前往五四运动纪念碑，请随我来并注意脚下。",
             "DecemberNinth" => "好的，这就带您前往一二九纪念碑，请随我来并注意脚下。",
             "LuXun" => "好的，这就带您前往鲁迅纪念碑，请随我来并注意脚下。",

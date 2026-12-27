@@ -1,4 +1,8 @@
-﻿using System;
+﻿#if UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
+#define GUIDE_WINDOWS_MIC
+#endif
+
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -6,28 +10,21 @@ using UnityEngine.InputSystem;
 
 namespace Bnu.GuideAI
 {
-    // Microphone access and state transitions run on Unity's main thread.
+    // Unity input, ASR state transitions and all Unity microphone calls stay on the main thread.
     [RequireComponent(typeof(GuideApiConfiguration))]
     public sealed partial class GuideMicrophoneInput : MonoBehaviour
     {
         const int Rate = 16000, LimitSeconds = 30;
-        [SerializeField] Key talkKey = Key.Space;
-        InputAction rightTalkAction;
-        InputDevice rightTalkDevice;
-        bool rightTalkPressed, rightTalkReleased, recordingFromRight;
-        [SerializeField, Range(0.0001f, 0.05f)] float silenceRms = 0.003f;
         [SerializeField] bool showDebugOverlay = true;
         public string Status { get; private set; } = "就绪";
         public int AcceptedTurns { get; private set; }
-        public bool Recording => clip != null;
+#if GUIDE_WINDOWS_MIC
+        GuideWindowsMicrophone windowsMic;
+#endif
+        public bool Recording { get; private set; }
         string[] devices = Array.Empty<string>();
         string selected;
-        AudioClip clip;
-        int read, voiced;
-        int captureRate;
-        float[] interleavedSamples;
         bool finishing;
-        float started;
         double asrReleasedAt;
         GuideQwenAsr asrTurn;
         public string AsrPartialText { get; private set; } = "";
@@ -42,8 +39,7 @@ namespace Bnu.GuideAI
         internal GuideConversationPanel ConversationPanel { get; set; }
         internal string PresentationStatus => mediaBlock ?? Status;
         internal string SelectedMicrophone => selected ?? "无设备";
-        public bool CanChangeDevice => !Recording && !finishing && asrTurn == null;
-        internal Key TalkKey => talkKey;
+        public bool CanChangeDevice => !Recording && !finishing && asrTurn == null && mergeUntil == 0;
         CancellationTokenSource textRequest;
         bool visitorTextRequest;
         GuideDialogue dialogue;
@@ -53,6 +49,8 @@ namespace Bnu.GuideAI
         GuideArrivalNarration arrival;
         string mediaBlock;
         public bool DialogueAllowed => mediaBlock == null;
+        internal bool IntroducingDisplay => navigation && navigation.Protocol.HasReachedDestination &&
+            navigation.Protocol.Stage is ArrivalStage.Platform or ArrivalStage.VideoInvitation;
         internal bool VisitorApproachAllowed => DialogueAllowed && !Recording && !finishing &&
             textRequest == null && approved.Count == 0;
         bool PlaybackAvailable => replyPlayer && replyPlayer.isActiveAndEnabled;
@@ -201,6 +199,7 @@ namespace Bnu.GuideAI
             if (reason != null && mediaBlock == null)
             {
                 mediaBlock = reason;
+                StopMonitoring();
                 StopForInteraction();
                 return;
             }
@@ -209,63 +208,51 @@ namespace Bnu.GuideAI
 
         void OnEnable()
         {
-            rightTalkAction = new InputAction("Guide Right B Talk", InputActionType.Button,
-                "<XRController>{RightHand}/secondaryButton");
-            rightTalkAction.performed += context =>
-            {
-                rightTalkDevice = context.control.device;
-                rightTalkPressed = true;
-            };
-            rightTalkAction.canceled += context => rightTalkReleased = true;
-            rightTalkAction.Enable();
+            hasFocus = Application.isFocused;
             RefreshDevices();
-            StartCoroutine(WarmMicrophone());
-        }
-
-        AudioClip warmupClip;
-        string warmupDevice;
-        bool microphoneWarming;
-
-        System.Collections.IEnumerator WarmMicrophone()
-        {
-            microphoneWarming = true;
-            yield return null;
-            if (selected != null && !Recording)
+#if UNITY_EDITOR
+            // Let editor replay tests inject PCM without opening a live microphone.
+            if (UnityEditor.SessionState.GetBool("Bnu.GuideAI.Replay", false))
             {
-                warmupDevice = selected;
-                try { warmupClip = Microphone.Start(warmupDevice, false, 1, Rate); }
-                catch (Exception) { /* Normal capture reports device errors and permits retry. */ }
-                float deadline = Time.realtimeSinceStartup + 1;
-                while (warmupClip && Time.realtimeSinceStartup < deadline)
-                {
-                    int position;
-                    try { position = Microphone.GetPosition(warmupDevice); }
-                    catch (Exception) { break; }
-                    if (position > 0) break;
-                    yield return null;
-                }
+                UnityEditor.SessionState.EraseBool("Bnu.GuideAI.Replay");
+                monitorFault = true;
+                retryAfter = double.MaxValue;
             }
-            EndMicrophoneWarmup();
-        }
-
-        void EndMicrophoneWarmup()
-        {
-            if (warmupClip)
-            {
-                  try { Microphone.End(warmupDevice); }
-                  catch (Exception) { /* Device may have been disconnected during preparation. */ }
-                Destroy(warmupClip);
-                warmupClip = null;
-            }
-            microphoneWarming = false;
+#endif
         }
 
         public void RefreshDevices()
         {
             if (Recording || finishing) return;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (!AndroidInputReady(false)) return;
+#endif
             devices = Microphone.devices;
             if (Array.IndexOf(devices, selected) < 0) selected = devices.Length > 0 ? devices[0] : null;
+            PrepareSelectedDevice();
+        }
+
+        void PrepareSelectedDevice()
+        {
+            StopMonitoring();
+            monitorFault = false;
             Status = selected == null ? "未找到麦克风，请连接后刷新" : "就绪";
+#if GUIDE_WINDOWS_MIC
+            if (windowsMic != null && windowsMic.Device == selected && !windowsMic.Ready && windowsMic.Error == null)
+            {
+                Status = Preparing;
+                return;
+            }
+            windowsMic?.Dispose();
+            windowsMic = null;
+            // Keep the existing Unity backend for other inputs and standalone headsets.
+            if (isActiveAndEnabled && selected != null &&
+                selected.IndexOf("Oculus Virtual Audio Device", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                windowsMic = new GuideWindowsMicrophone(selected, Rate);
+                Status = Preparing;
+            }
+#endif
         }
 
         internal void ChangeMicrophone(bool refresh)
@@ -273,183 +260,80 @@ namespace Bnu.GuideAI
             if (!CanChangeDevice) return;
             if (!refresh)
             {
-                if (devices.Length > 0) selected = devices[(Array.IndexOf(devices, selected) + 1) % devices.Length];
+                if (devices.Length > 1)
+                {
+                    selected = devices[(Array.IndexOf(devices, selected) + 1) % devices.Length];
+                    PrepareSelectedDevice();
+                }
                 return;
             }
             RefreshDevices();
         }
+        const string Preparing = "正在准备麦克风";
+
         void Update()
         {
             var keyboard = Keyboard.current;
-            bool rightPressed = rightTalkPressed;
-            bool rightReleased = rightTalkReleased;
-            rightTalkPressed = rightTalkReleased = false;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) { Interrupt(); return; }
-            if (!Recording && (rightPressed || keyboard != null && keyboard[talkKey].wasPressedThisFrame))
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             {
-                Begin();
-                recordingFromRight = Recording && rightPressed;
+                Interrupt();
+                waitForSilence = true;
+                return;
             }
+            UpdateMonitoring();
             UpdateAsr();
-            if (!Recording) return;
-            if (recordingFromRight && (rightTalkDevice == null || !rightTalkDevice.added || !rightTalkDevice.enabled))
-            {
-                Finish(true);
-                Status = "右手柄已断开，录音已取消";
-                return;
-            }
-            try
-            {
-                int position = Microphone.GetPosition(selected);
-                if (position < read || (Time.realtimeSinceStartup - started > 1 && !Microphone.IsRecording(selected)))
-                    throw new InvalidOperationException("麦克风已断开，请刷新设备");
-                Drain(position, false);
-                bool released = recordingFromRight ? rightReleased :
-                    keyboard != null && keyboard[talkKey].wasReleasedThisFrame;
-                if (released || Time.realtimeSinceStartup - started >= LimitSeconds) Finish(false);
-            }
-            catch (Exception ex) { ResetSession(); Status = "录音失败，可重试：" + ex.GetType().Name; }
-        }
-        public void Begin()
-        {
-            if (microphoneWarming) { Status = "正在准备麦克风，请稍候再按住说话"; return; }
-            if (!DialogueAllowed || Recording || !isActiveAndEnabled) return;
-            try
-            {
-                if (selected == null || Array.IndexOf(Microphone.devices, selected) < 0) { RefreshDevices(); Status = "请选择可用麦克风后重试"; return; }
-                StopForInteraction();
-                Microphone.GetDeviceCaps(selected, out int minimum, out int maximum);
-                int requestedRate = maximum > 0 ? Mathf.Clamp(Rate, Mathf.Max(1, minimum), maximum) : Rate;
-                clip = Microphone.Start(selected, false, LimitSeconds + 2, requestedRate);
-                if (clip == null || clip.frequency <= 0)
-                    throw new InvalidOperationException("麦克风采样格式不可用");
-                captureRate = clip.frequency;
-                read = voiced = 0;
-                started = Time.realtimeSinceStartup;
-                AsrFinalText = "";
-                PublishPartial("");
-                string station = null;
-                if (navigation.Protocol.HasReachedDestination)
-                    station = GetComponent<GuideStationRegistry>()?.Get(navigation.Protocol.Destination).VisitorName;
-                asrTurn = new GuideQwenAsr(configuration.ResolveAsrEndpoint(), configuration.ReadAsrApiKey(), captureRate, station);
-                Status = "录音中 · 千问识别";
-                CaptureStarted?.Invoke();
-            }
-            catch (Exception ex) { ResetSession(); Status = "无法开始：" + ex.GetType().Name; }
-        }
-        void Drain(int end, bool flush)
-        {
-            if (end < read || end > clip.samples) throw new InvalidOperationException("麦克风采样位置无效");
-            int packetSize = Mathf.Max(1, captureRate / 25);
-            int channels = clip.channels;
-            while (end - read >= packetSize || flush && end > read)
-            {
-                int frames = Math.Min(packetSize, end - read);
-                // The decoder owns each mono packet after Push. Only reuse the capture scratch buffer.
-                var monoFrames = new float[frames];
-                var samples = monoFrames;
-                if (channels > 1)
-                {
-                    int sampleCount = frames * channels;
-                    if (interleavedSamples == null || interleavedSamples.Length != sampleCount)
-                        interleavedSamples = new float[sampleCount];
-                    samples = interleavedSamples;
-                }
-                if (!clip.GetData(samples, read)) throw new InvalidOperationException("读取录音失败");
-                if (channels > 1)
-                {
-                    for (int frame = 0; frame < frames; frame++)
-                    {
-                        float sum = 0;
-                        for (int channel = 0; channel < channels; channel++) sum += samples[frame * channels + channel];
-                        monoFrames[frame] = sum / channels;
-                    }
-                }
-                double energy = 0;
-                foreach (float sample in monoFrames) energy += sample * sample;
-                read += frames;
-                if (Math.Sqrt(energy / frames) >= silenceRms)
-                {
-                    voiced += frames;
-                }
-                asrTurn.Push(monoFrames);
-            }
-        }
-
-        public void Finish(bool cancel)
-        {
-            if (!Recording || finishing) return;
-            FinishAsr(cancel);
-        }
-
-        void FinishAsr(bool cancel)
-        {
-            if (cancel)
-            {
-                ResetSession();
-                Status = "已取消";
-                return;
-            }
-            asrReleasedAt = GuideDialogue.Clock;
-            finishing = true;
-            try
-            {
-                Drain(Microphone.GetPosition(selected), true);
-                StopCapture();
-
-                if (read < captureRate / 5 || voiced < captureRate / 10)
-                {
-                    ResetSession();
-                    Status = "录音太短或未检测到声音，请重试";
-                    return;
-                }
-                Status = "正在确认识别结果";
-                asrTurn.Finish();
-            }
-            catch (Exception ex)
-            {
-                ResetSession();
-                Status = "结束录音失败，可重试：" + ex.GetType().Name;
-            }
         }
 
         void UpdateAsr()
         {
+            if (!CollectEarlierWords()) return;
             var turn = asrTurn;
             if (turn == null) return;
             var completion = turn.Completion;
             bool timedOut = finishing && !completion.IsCompleted && GuideDialogue.Clock - asrReleasedAt >= 3;
             if (completion.IsFaulted || completion.IsCanceled || timedOut)
             {
+                waitForSilence = true;
                 ResetSession();
                 Status = timedOut ? "千问识别超时，请重试" : "千问识别失败，请重试";
                 return;
             }
             if (!finishing || completion.Status != TaskStatus.RanToCompletion)
             {
-                PublishPartial(turn.Partial);
+                PublishPartial(previousWords + turn.Partial);
                 return;
             }
 
+            if (earlierTurns.Count > 0) return;
             asrTurn = null;
             var text = completion.Result;
             turn.Dispose();
             finishing = false;
-            AsrFinalText = text ?? "";
-            PublishPartial("");
-            if (string.IsNullOrWhiteSpace(AsrFinalText))
+            // Never execute the old destination if the correction was lost.
+            if (string.IsNullOrWhiteSpace(text))
             {
-                Status = "未识别到有效文字，请重试";
+                bool retry = clearSpeech || previousWords.Length > 0;
+                previousWords = "";
+                PublishPartial("");
+                if (retry && DialogueAllowed && isActiveAndEnabled)
+                {
+                    timing = new GuideReplyTiming(asrReleasedAt);
+                    _ = RespondAsync("", true);
+                }
+                else
+                {
+                    mergeUntil = 0;
+                    ReleaseWarmup();
+                    Status = "未识别到有效文字，请重试";
+                }
                 return;
             }
 
-            AcceptedTurns++;
-            Status = "识别完成";
+            previousWords += text;
+            PublishPartial(previousWords);
             timing = new GuideReplyTiming(asrReleasedAt);
             timing.Mark("recognized");
-            AsrFinalized?.Invoke(AsrFinalText);
-            if (DialogueAllowed && isActiveAndEnabled)
-                _ = RespondToFinalTextAsync(AsrFinalText);
+            _ = RespondToFinalTextAsync(previousWords);
         }
 
         GuideReplyTiming timing;
@@ -459,11 +343,21 @@ namespace Bnu.GuideAI
         internal string LastFailureReason { get; private set; }
         internal string LastRejectedReply { get; private set; }
 
-        internal async Task RespondToFinalTextAsync(string text)
+        internal Task RespondToFinalTextAsync(string text) => RespondAsync(text, false);
+
+        async Task RespondAsync(string text, bool repeatOnly)
         {
             if (!DialogueAllowed || !isActiveAndEnabled || !PlaybackAvailable ||
-                textRequest != null || string.IsNullOrWhiteSpace(text)) return;
-            var owner = new CancellationTokenSource();
+                textRequest != null || (!repeatOnly && string.IsNullOrWhiteSpace(text)))
+            {
+                mergeUntil = 0;
+                previousWords = "";
+                PublishPartial("");
+                ReleaseWarmup();
+                return;
+            }
+            var owner = warmOwner ?? new CancellationTokenSource();
+            warmOwner = null;
             owner.CancelAfter(TimeSpan.FromSeconds(Math.Max(120, configuration.RequestTimeoutSeconds)));
             textRequest = owner;
             visitorTextRequest = true;
@@ -472,42 +366,89 @@ namespace Bnu.GuideAI
             long turn = dialogue.BeginTurn();
             string id = Guid.NewGuid().ToString("N");
 
-            void Display(GuideCaptionEvent kind, string value = null)
+            // Generate from final ASR fragments immediately. Only this request owns
+            // its buffered effects; a continuation drops them without touching history.
+            bool confirmed = mergeUntil == 0, abandoned = false;
+            var protocol = navigation.Protocol;
+            long task = protocol.TaskId, generation = protocol.PlaybackGeneration;
+            System.Collections.Generic.List<Action> deferred = null;
+            void OnConfirmed(Action effect)
+            {
+                if (confirmed) effect();
+                else (deferred ??= new()).Add(effect);
+            }
+            async Task ConfirmSpeechAsync()
+            {
+                if (confirmed) return;
+                while (textRequest == owner && ContinuationPossible(GuideDialogue.Clock))
+                    await Task.Yield();
+                if (textRequest != owner || owner.IsCancellationRequested) return;
+                if (!DialogueAllowed || protocol.TaskId != task || protocol.PlaybackGeneration != generation)
+                {
+                    // A changed route cannot inherit a speculative answer or action.
+                    ResetSession();
+                    return;
+                }
+                mergeUntil = 0;
+                previousWords = "";
+                confirmed = true;
+                PublishPartial("");
+                if (!repeatOnly)
+                {
+                    AsrFinalText = text;
+                    AcceptedTurns++;
+                    AsrFinalized?.Invoke(text);
+                }
+                if (deferred == null) return;
+                foreach (var effect in deferred)
+                {
+                    if (textRequest != owner || owner.IsCancellationRequested) return;
+                    effect();
+                }
+                deferred = null;
+            }
+            void Display(GuideCaptionEvent kind, string value = null) => OnConfirmed(() =>
             {
                 if (panel) panel.TryApplyReply(captionTurn, id, kind, value);
-            }
+            });
+
             GuideReply spokenReply = null;
+            GuideExpression? openingFace = null;
+            string openingAnimation = null;
             var trace = timing ??= new GuideReplyTiming(GuideDialogue.Clock);
             if (trace.Started) timing = trace = new GuideReplyTiming(GuideDialogue.Clock);
             trace.Mark("start");
-            var preparedSpeech = new GuidePreparedSpeech(configuration, owner.Token) { Timing = trace };
+            var preparedSpeech = warmVoice ?? new GuidePreparedSpeech(configuration, owner.Token);
+            warmVoice = null;
+            preparedSpeech.Timing = trace;
             string control = null;
             bool local = false;
             GuideTextLlmClient client = null;
             LastRejectedReply = null; LastFailureReason = null; LastTextRequestCount = LastRewriteCount = 0;
             Status = "思考中";
+            Task confirmation = ConfirmSpeechAsync();
             Display(GuideCaptionEvent.Started);
             try
             {
                 configuration.ValidateStreamingSettings();
                 if (configuration.ReadSpeechApiKey().Length == 0)
                     throw new InvalidOperationException("请配置语音合成 API Key");
-                client = new GuideTextLlmClient(configuration) { Timing = trace };
-                preparedSpeech.Prepare();
                 using var textTimeout = CancellationTokenSource.CreateLinkedTokenSource(owner.Token);
                 textTimeout.CancelAfter(TimeSpan.FromSeconds(configuration.RequestTimeoutSeconds));
-                await dialogue.RespondTextStreamingAsync(client, turn, text.Trim(), Display, textTimeout.Token, (piece, face, animation) =>
+                void Speak(string piece, GuideExpression? face, string animation)
                 {
                     owner.Token.ThrowIfCancellationRequested();
                     if (owner != textRequest) throw new OperationCanceledException();
                     trace.Mark("approved");
                     if (spokenReply == null)
                     {
+                        face ??= openingFace;
+                        animation ??= openingAnimation;
                         spokenReply = dialogue.CreateTextReply(id, turn, configuration);
                         spokenReply.Timing = trace;
                     }
                     spokenReply.AppendText(piece, face, animation);
-                    if (control != null && GuideControlVoice.TryLoad(configuration, control, piece, out var cached))
+                    if (control != null && TryPrompt(control, piece, out var cached))
                     {
                         local = true;
                         trace.Mark("local");
@@ -522,31 +463,72 @@ namespace Bnu.GuideAI
                     {
                         owner.Token.ThrowIfCancellationRequested();
                         if (owner != textRequest || !DialogueAllowed) throw new OperationCanceledException();
+                        if (abandoned) return;
                         spokenReply.Append(bytes);
                         if (spokenReply.ReceivedBytes == bytes.Length)
-                        { dialogue.OfferTextReply(spokenReply); AcceptSegment(spokenReply); }
+                            OnConfirmed(() =>
+                            {
+                                dialogue.OfferTextReply(spokenReply);
+                                AcceptSegment(spokenReply);
+                            });
                     }, spokenReply.AddCaption);
-                }, preparedSpeech.StartAnswer, key => control = key);
+                }
+                if (repeatOnly)
+                {
+                    control = "RepeatRequest";
+                    var prompt = GuideControlVoice.Text(control);
+                    Display(GuideCaptionEvent.TextDelta, prompt);
+                    Speak(prompt, GuideExpression.Question, "none");
+                    spokenReply.PreserveContext = true;
+                }
+                else
+                {
+                    client = new GuideTextLlmClient(configuration) { Timing = trace };
+                    preparedSpeech.Prepare();
+                    await dialogue.RespondTextStreamingAsync(client, turn, text.Trim(), Display, textTimeout.Token,
+                        Speak, preparedSpeech.StartAnswer, key => control = key, () => confirmation,
+                        (face, animation) =>
+                        {
+                            owner.Token.ThrowIfCancellationRequested();
+                            openingFace = face;
+                            openingAnimation = animation;
+                            spokenReply?.ApplyOpening(face, animation);
+                            trace.Mark("openingCue");
+                        }, OnConfirmed);
+                }
                 if (owner != textRequest) return;
                 textTimeout.CancelAfter(Timeout.Infinite);
                 Status = "文字已生成 · 语音合成中";
                 Display(GuideCaptionEvent.TextCompleted);
                 if (spokenReply == null) throw new System.IO.InvalidDataException("没有可朗读文本");
                 spokenReply.TextComplete = true;
+                if (!local) await preparedSpeech.CompleteAsync();
+                await confirmation;
+                owner.Token.ThrowIfCancellationRequested();
                 if (local)
                 {
-                    if (!DialogueAllowed) throw new OperationCanceledException();
+                    if (owner != textRequest || !DialogueAllowed) throw new OperationCanceledException();
                     dialogue.OfferTextReply(spokenReply);
                     AcceptSegment(spokenReply);
                 }
-                else await preparedSpeech.CompleteAsync();
-                owner.Token.ThrowIfCancellationRequested();
                 if (owner != textRequest || !dialogue.IsCurrent(spokenReply)) throw new OperationCanceledException();
                 spokenReply.Complete(spokenReply.Transcript);
+                if (!local && (control == "RepeatRequest" || control == "OffTopic"))
+                    RememberPrompt(control, spokenReply);
                 Status = "语音播放中";
             }
             catch (Exception error)
             {
+                if (owner != textRequest) return;
+                if (!confirmed)
+                {
+                    // A failed speculative answer must not interrupt continued speech.
+                    abandoned = true;
+                    deferred?.Clear();
+                    Display(GuideCaptionEvent.Started);
+                    await confirmation;
+                    if (owner != textRequest) return;
+                }
                 LastFailureReason = error.GetType().Name + ": " + error.Message;
                 LastRejectedReply = error.Data["rejectedReply"] as string;
                 bool timedOut = owner.IsCancellationRequested;
@@ -557,7 +539,11 @@ namespace Bnu.GuideAI
                     : error is InvalidOperationException && configuration.ReadTextApiKey().Length == 0
                         ? "请配置 AI 回答 API Key"
                     : error is InvalidOperationException && configuration.ReadSpeechApiKey().Length == 0
-                        ? "请配置语音合成 API Key" : "语音回复失败，可重试";
+                        ? "请配置语音合成 API Key"
+                    : error is IncompleteGuideResponseException || error is Newtonsoft.Json.JsonException ||
+                        (error is System.IO.InvalidDataException && spokenReply == null)
+                        ? "回答格式异常，请重试"
+                    : spokenReply == null ? "生成回答失败，请重试" : "语音合成或回复中断，请重试";
 
                 Status = failure;
                 Display(GuideCaptionEvent.Failed, failure);
@@ -569,6 +555,7 @@ namespace Bnu.GuideAI
             }
             finally
             {
+                if (owner == textRequest) dialogue.WebSearch.CancelLookup();
                 await preparedSpeech.StopAsync();
                 if (owner == textRequest)
                 {
@@ -587,11 +574,7 @@ namespace Bnu.GuideAI
             AsrPartialText = text;
             AsrPartialChanged?.Invoke(text);
         }
-        void StopCapture()
-        {
-            if (clip==null) return;
-            Microphone.End(selected); Destroy(clip); clip=null;
-        }
+
         void ReportVoiceFailure(string reason)
         {
             if (arrival?.Pending == true) arrival.HoldIfStarted();
@@ -634,6 +617,7 @@ namespace Bnu.GuideAI
         }
         void ResetSession()
         {
+            ResetUtterance();
             PlaybackInterrupted?.Invoke();
             dialogue?.Invalidate(); ApprovedReply=null; approved.Clear();
 
@@ -645,24 +629,46 @@ namespace Bnu.GuideAI
             {
                 asrTurn.Dispose();
                 asrTurn = null;
-                PublishPartial("");
             }
+            PublishPartial("");
             finishing = false;
-            StopCapture();
         }
+        // An explicit visitor handover is independent of barge-in, loss of
+        // focus, cancellation and rerouting. Do not inherit pending commands.
+        public void BeginNewVisitor()
+        {
+            ResetSession();
+            ResetDetector();
+            dialogue?.ResetVisitorSession();
+            if (ConversationPanel) ConversationPanel.ClearVisitorHistory();
+            AsrPartialText = AsrFinalText = PlayingSubtitle = "";
+            LastFailureReason = LastRejectedReply = null;
+            LastTextRequestCount = LastRewriteCount = AcceptedTurns = 0;
+            timing = null;
+            if (DialogueAllowed && !DeviceUnavailable) Status = "就绪";
+        }
+
         void OnDisable()
         {
-            rightTalkAction?.Dispose();
-            rightTalkAction = null;
-            rightTalkDevice = null;
-            rightTalkPressed = rightTalkReleased = recordingFromRight = false;
-            StopAllCoroutines();
-            EndMicrophoneWarmup();
-            ResetSession();
+            StopMonitoring();
+            detector?.Dispose();
+            detector = null;
+            BeginNewVisitor();
+#if GUIDE_WINDOWS_MIC
+            windowsMic?.Dispose();
+            windowsMic = null;
+#endif
         }
         void OnApplicationFocus(bool focus)
         {
+            hasFocus = focus;
             if (focus) return;
+            StopMonitoring();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            // The active Android recording device can change while suspended.
+            selected = null;
+            retryAfter = 0;
+#endif
             if (asrTurn != null || Recording)
             {
                 ResetSession();
@@ -686,7 +692,7 @@ namespace Bnu.GuideAI
             if (GUILayout.Button("切换设备")) ChangeMicrophone(false);
             if (GUILayout.Button("刷新设备")) ChangeMicrophone(true);
             GUILayout.EndHorizontal(); GUI.enabled=true;
-            GUILayout.Label("按住 "+talkKey+" 说话，松开确认识别，Esc 取消录音");
+            GUILayout.Label(InputHint + " · Esc 打断");
             if (Recording || finishing) GUILayout.Label("实时识别 · " + AsrPartialText);
             if (AsrFinalText.Length != 0) GUILayout.Label("千问识别 · " + AsrFinalText);
             if (navigation?.WaitingAtDestination == true) GUILayout.Label("导游已在展点停稳，请沿路靠近导游听讲解。");

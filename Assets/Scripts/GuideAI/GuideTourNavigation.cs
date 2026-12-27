@@ -7,14 +7,17 @@ namespace Bnu.GuideAI
     [DisallowMultipleComponent]
     public sealed class GuideTourNavigation : MonoBehaviour, IGuideNavigation
     {
-        [SerializeField, Min(.1f)] float waitDistance = 3f;
-        [SerializeField, Min(0)] float resumeDistance = 2f;
+        [SerializeField, Min(.1f)] float waitDistance = 6f;
+        [SerializeField, Min(0)] float resumeDistance = 4f;
+        [SerializeField, Min(.1f)] float visitorDistance = 3f;
         [SerializeField, Min(.1f)] float playerRoadSnap = .65f;
         [SerializeField, Min(1)] float stuckSeconds = 6f;
         [SerializeField, Min(.1f)] float minimumApproachTravel = 1f;
 
         const float ApproachStartDelay = .5f;
         const float ApproachCloseMargin = .45f;
+        const float CornerSnapLimit = 1.5f;
+        const float CornerGraceSeconds = 1.5f;
 
         public GuideSessionProtocol Protocol { get; } = new GuideSessionProtocol();
         public string Failure { get; private set; }
@@ -31,7 +34,8 @@ namespace Bnu.GuideAI
         GuideStationRegistry stations;
         GuideLocomotion locomotion;
         GuideStation destination;
-        NavMeshPath playerPath;
+        NavMeshPath playerPath, stationPath;
+        float lastRoadContact = float.NegativeInfinity;
         bool atDestination;
         bool waitingForProximity;
         Vector3 progressPosition;
@@ -50,6 +54,7 @@ namespace Bnu.GuideAI
             stations = registry;
             locomotion = driver;
             playerPath = new NavMeshPath();
+            stationPath = new NavMeshPath();
             conversation = GetComponent<GuideMicrophoneInput>();
         }
 
@@ -70,6 +75,8 @@ namespace Bnu.GuideAI
 
             destination = target;
             atDestination = waitingForProximity = false;
+            // A reroute changes the target, not the visitor's last verified contact.
+            if (Protocol.State != GuideState.Moving) lastRoadContact = float.NegativeInfinity;
             Failure = null;
             ResetProgress();
             Protocol.Begin(station, target.HasVideo);
@@ -100,7 +107,7 @@ namespace Bnu.GuideAI
                 // Revalidate even when the player is still too far away to start walking.
                 var result = locomotion.MoveToStation(destination.id);
                 if (!result.Accepted) { Failure = result.Reason; return result; }
-                RefreshPlayerDistance();
+                RefreshPlayerDistance(followCheck: true);
                 float threshold = waitingForProximity ? ResumeThreshold : waitDistance;
                 waitingForProximity = PlayerRoadDistance > threshold;
                 if (waitingForProximity) locomotion.StopMovement();
@@ -186,7 +193,7 @@ namespace Bnu.GuideAI
 
         void CheckFollowing()
         {
-            RefreshPlayerDistance();
+            RefreshPlayerDistance(followCheck: true);
             long task = Protocol.TaskId;
             if (Protocol.State == GuideState.Moving && PlayerRoadDistance > waitDistance)
             {
@@ -240,12 +247,14 @@ namespace Bnu.GuideAI
             if (!approachingPlayer) locomotion.FacePlayerWhileStopped(stations.ViewPosition, waitingDuringTour);
             if (Time.time < nextApproachCheck) return;
             RefreshPlayerDistance();
+            // While waiting on a route, don't walk back into the resume zone on our own.
+            float approachDistance = waitingDuringTour ? waitDistance : visitorDistance;
             // Near the braking zone a stale goal makes the guide slow down and
             // speed up again while the visitor is still moving away.
-            bool nearStop = approachingPlayer && PlayerRoadDistance < waitDistance + 1f;
+            bool nearStop = approachingPlayer && PlayerRoadDistance < approachDistance + 1f;
             nextApproachCheck = Time.time + (nearStop ? .08f : .25f);
             if (float.IsInfinity(PlayerRoadDistance) ||
-                (approachingPlayer && PlayerRoadDistance < waitDistance - ApproachCloseMargin))
+                (approachingPlayer && PlayerRoadDistance < approachDistance - ApproachCloseMargin))
             {
                 StopApproachingPlayer();
                 locomotion.FacePlayerWhileStopped(stations.ViewPosition, waitingDuringTour);
@@ -267,7 +276,7 @@ namespace Bnu.GuideAI
                 }
             }
 
-            float remaining = PlayerRoadDistance - waitDistance;
+            float remaining = PlayerRoadDistance - approachDistance;
             float minimumTravel = Mathf.Max(minimumApproachTravel, locomotion.stoppingDistance + .05f);
             if (!approachingPlayer)
             {
@@ -322,26 +331,78 @@ namespace Bnu.GuideAI
             if (locomotion != null) locomotion.StopMovement();
         }
 
-        void RefreshPlayerDistance()
+        void RefreshPlayerDistance(bool followCheck = false)
         {
             PlayerRoadDistance = float.PositiveInfinity;
             var agent = locomotion.Agent;
             if (agent == null || !agent.enabled || !agent.isOnNavMesh) return;
             var filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+            Vector3 origin = agent.nextPosition;
             Vector3 player = PlayerGroundPosition;
-            if (!NavMesh.SamplePosition(player, out var playerHit, playerRoadSnap, filter) ||
-                !NavMesh.SamplePosition(locomotion.transform.position, out var guideHit, .25f, filter) ||
-                !NavMesh.CalculatePath(guideHit.position, playerHit.position, filter, playerPath) ||
-                playerPath.status != NavMeshPathStatus.PathComplete) return;
+            bool onRoad = NavMesh.SamplePosition(player, out var hit, playerRoadSnap, filter);
+            if (onRoad) PlayerRoadDistance = RoadDistance(origin, hit.position, player, filter, playerPath);
 
-            float distance = Vector3.ProjectOnPlane(player - playerHit.position, Vector3.up).magnitude;
-            Vector3 previous = guideHit.position;
-            foreach (var corner in playerPath.corners)
+            // A viewing area can be outside the road or next to a disconnected island.
+            // Its own stop is a known access point, even after the destination changes.
+            if (PlayerRoadDistance > visitorDistance)
+            {
+                foreach (var station in stations.stations)
+                {
+                    if (station == null || !station.stop || !station.ContainsViewer(player) ||
+                        !NavMesh.SamplePosition(station.stop.position, out var stop, locomotion.endpointTolerance, filter))
+                        continue;
+                    // Follow the connected side of the road towards the viewer. Avoid
+                    // counting a detour back to the stop after walking past the viewer.
+                    Vector3 access = stop.position;
+                    if (NavMesh.Raycast(stop.position, player, out var boundary, filter) &&
+                        (boundary.position - player).sqrMagnitude < (stop.position - player).sqrMagnitude)
+                        access = Vector3.MoveTowards(boundary.position, stop.position, .02f);
+                    float viaStop = RoadDistance(origin, access, player, filter, stationPath);
+                    if (float.IsInfinity(viaStop) && access != stop.position)
+                        viaStop = RoadDistance(origin, stop.position, player, filter, stationPath);
+                    if (viaStop >= PlayerRoadDistance) continue;
+                    PlayerRoadDistance = viaStop;
+                    // Visitor approach must follow the path that supplied the distance.
+                    (playerPath, stationPath) = (stationPath, playerPath);
+                }
+            }
+
+            // Idle attention must not keep a paused walk's corner grace alive.
+            if (!followCheck) return;
+            // Resume and ViewerReady both remeasure before changing the state to Moving.
+            if (PlayerRoadDistance <= waitDistance)
+            {
+                lastRoadContact = Time.time;
+                return;
+            }
+
+            // A follower cutting a corner can briefly leave the narrow road. Only
+            // bridge a missed sample during a walk, never a disconnected or long path.
+            // Recompute the full distance each time. This cannot renew its own grace.
+            if (waitingForProximity || Protocol.State == GuideState.Error || onRoad ||
+                !float.IsInfinity(PlayerRoadDistance) ||
+                Time.time - lastRoadContact > CornerGraceSeconds ||
+                !NavMesh.SamplePosition(player, out var edge, CornerSnapLimit, filter) ||
+                Mathf.Abs(edge.position.y - player.y) > playerRoadSnap) return;
+            if (Physics.Linecast(edge.position + Vector3.up, player + Vector3.up, out var obstacle,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) &&
+                !obstacle.transform.IsChildOf(stations.playerRoot)) return;
+            PlayerRoadDistance = RoadDistance(origin, edge.position, player, filter, playerPath);
+        }
+
+        static float RoadDistance(Vector3 origin, Vector3 access, Vector3 player,
+            NavMeshQueryFilter filter, NavMeshPath path)
+        {
+            if (!NavMesh.CalculatePath(origin, access, filter, path) ||
+                path.status != NavMeshPathStatus.PathComplete) return float.PositiveInfinity;
+            float distance = Vector3.ProjectOnPlane(player - access, Vector3.up).magnitude;
+            Vector3 previous = origin;
+            foreach (var corner in path.corners)
             {
                 distance += Vector3.Distance(previous, corner);
                 previous = corner;
             }
-            PlayerRoadDistance = distance + Vector3.Distance(previous, playerHit.position);
+            return distance + Vector3.Distance(previous, access);
         }
 
         Vector3 PlayerGroundPosition
@@ -357,7 +418,7 @@ namespace Bnu.GuideAI
         {
             if (destination.ContainsViewer(PlayerGroundPosition)) return true;
             RefreshPlayerDistance();
-            return PlayerRoadDistance <= waitDistance;
+            return PlayerRoadDistance <= visitorDistance;
         }
         bool Ready => isActiveAndEnabled && stations != null && stations.playerRoot != null && locomotion != null && locomotion.isActiveAndEnabled;
         float ResumeThreshold => Mathf.Min(resumeDistance, waitDistance - .05f);

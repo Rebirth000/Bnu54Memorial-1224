@@ -9,7 +9,7 @@ namespace Bnu.GuideAI
 {
     public static class GuidePersona
     {
-        static string cachedRules;
+        static string cachedRules, visitorRules, knowledgeRules;
         static Exception loadError;
         static bool loaded;
 
@@ -17,7 +17,7 @@ namespace Bnu.GuideAI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void InitializeSession()
         {
-            cachedRules = null;
+            cachedRules = visitorRules = knowledgeRules = null;
             loadError = null;
             loaded = false;
             ReadOnce();
@@ -29,6 +29,12 @@ namespace Bnu.GuideAI
             if (loadError != null)
                 throw new InvalidDataException("人物设定加载失败，请修正文件后重新运行项目。", loadError);
             return cachedRules;
+        }
+
+        internal static string ForVisitor(bool knowledge)
+        {
+            LoadRules();
+            return knowledge ? knowledgeRules : visitorRules;
         }
 
         static void ReadOnce()
@@ -43,7 +49,17 @@ namespace Bnu.GuideAI
             if (!asset) throw new InvalidDataException("缺少人物设定 GuidePersona.json");
             string text = asset.text;
 #endif
-                cachedRules = ParseRules(text);
+                var rules = ReadRules(text);
+                cachedRules = RenderRules(rules);
+                // Leave narration, voice direction and future custom sections intact
+                // in the full persona. Avoid sending stage instructions to the router.
+                rules.Remove("arrival");
+                rules.Remove("voiceExpression");
+                visitorRules = RenderRules(rules);
+                rules.Remove("selfIntroduction");
+                rules.Remove("interaction");
+                rules.Remove("media");
+                knowledgeRules = RenderRules(rules);
             }
             catch (Exception error)
             {
@@ -51,11 +67,18 @@ namespace Bnu.GuideAI
             }
         }
 
-        public static string ParseRules(string text)
+        public static string ParseRules(string text) => RenderRules(ReadRules(text));
+
+        static JObject ReadRules(string text)
         {
             var data = JObject.Parse(text, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error });
             if (data["version"]?.Type != JTokenType.Integer || (int)data["version"] != 1)
                 throw new InvalidDataException("人物设定 version 必须为 1");
+            return data;
+        }
+
+        static string RenderRules(JObject data)
+        {
             var result = new StringBuilder();
             foreach (var section in data.Properties())
             {

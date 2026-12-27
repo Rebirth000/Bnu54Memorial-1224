@@ -8,43 +8,27 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MF9_ShortHair_Edge
-  m_Shader: {fileID: -6465566751694194690, guid: 09058b4f0b424df4bb82ecfe7f590865, type: 3}
+  m_Shader: {fileID: 4800000, guid: a6edd5dfc7c052d4bbdb74b42f734c43, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _ENUMCLIPQUALITY_ON_DITHER
-  m_InvalidKeywords:
-  - BOOLEAN_ANISOTROPIC_ON
-  - _ALPHATOMASK_ON
-  - _DISABLE_SSR_TRANSPARENT
-  - _DOUBLESIDED_ON
-  - _EMISSION
-  - _ENABLE_FOG_ON_TRANSPARENT
-  - _SURFACE_TYPE_TRANSPARENT
-  - _TRANSPARENT_WRITES_MOTION_VEC
-  m_LightmapFlags: 2
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 1
   m_CustomRenderQueue: 3000
   stringTagMap:
-    MotionVector: User
+    RenderType: Transparent
   disabledShaderPasses:
-  - RayTracingPrepass
-  - MOTIONVECTORS
+  - DepthOnly
+  - DepthNormals
+  - SHADOWCASTER
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _BlendMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - _DiffuseMap:
         m_Texture: {fileID: 2800000, guid: 5fbdfef50b74ea54fbb5ad0f55080618, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _EmissionMap:
-        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _FlowMap:
@@ -67,69 +51,50 @@ Material:
         m_Texture: {fileID: 2800000, guid: debb9b78c6d90034c9e34ec287df543b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - BOOLEAN_ENABLECOLOR: 0
-    - _AOOccludeAll: 0
-    - _AOStrength: 0
-    - _AlphaClip2: 0.666
-    - _AlphaContrast: 1
-    - _AlphaStrength: 0.485
-    - _BaseColorStrength: 1
-    - _BlendStrength: 0
-    - _DiffuseStrength: 0.267
-    - _Displace: 0.00128
-    - _ENUMCLIPQUALITY_ON: 2
-    - _EndColorStrength: 1
-    - _FlowMapFlipGreen: 0
-    - _GlobalStrength: 0
-    - _HighlightAOverlapEnd: 0
-    - _HighlightAOverlapInvert: 0
-    - _HighlightAStrength: 0
-    - _HighlightBOverlapEnd: 0
-    - _HighlightBOverlapInvert: 0
-    - _HighlightBStrength: 0
-    - _InvertRootMap: 0
-    - _NormalStrength: 0.78
-    - _QueueControl: 0
-    - _QueueOffset: 0
-    - _RootColorStrength: 1
+    - _BaseEnergy: 0.0036
+    - _Cap: 0
+    - _CapCurve: 0
+    - _CapMip: 5
+    - _CombScale: 4
+    - _CombWeight: 0.28
+    - _CoreCut: 0.632
+    - _CrownCut: 0.36
+    - _CrownFade: 0.32
+    - _DiffuseStrength: 0.217
+    - _DstBlend: 10
+    - _EdgeFade: 0.67
+    - _Falloff: 1.1
+    - _FiberWeight: 0.71
+    - _FineRake: 1
+    - _Fringe: 0.895
+    - _FuzzLift: 0.00378
+    - _Gloss: 0.043
+    - _GrazingTrim: 0.49
+    - _HighlightWidth: 0.55
+    - _KeyMix: 0.038
+    - _LightBalance: 0.83
+    - _LightWidth: 28
+    - _OffsetMeters: 0.00119
+    - _Rim: 0.071
+    - _RootDepth: 0.21
+    - _RoughBias: 0.092
+    - _Shade: 0.196
     - _ShadowClip: 0.75
-    - _SmoothnessContrast: 1
-    - _SmoothnessMax: 0.27
-    - _SmoothnessMin: 0
-    - _SpecularMix: 0.445
-    - _SpecularMultiplier: 0.486
-    - _SpecularPowerScale: 56
-    - _SpecularShiftMax: 0
-    - _SpecularShiftMin: 0
-    - _UseAnisotropic: 1
-    - _UseDisplacement: 1
-    - _VertexColorStrength: 1
-    - _XRMotionVectorsPass: 1
-    m_Colors:
-    - _DiffuseColor: {r: 0.925, g: 0.902, b: 0.99, a: 1}
-    - _EmissiveColor: {r: 0.0026, g: 0.00263, b: 0.0028, a: 1}
-    - _EndColor: {r: 0.99999994, g: 0.99999994, b: 0.99999994, a: 1}
-    - _HighlightAColor: {r: 0.99999994, g: 0.99999994, b: 0.99999994, a: 1}
-    - _HighlightADistribution: {r: 0, g: 0.5, b: 1, a: 0}
-    - _HighlightBColor: {r: 0.99999994, g: 0.99999994, b: 0.99999994, a: 1}
-    - _HighlightBDistribution: {r: 0, g: 0.5, b: 1, a: 0}
-    - _RootColor: {r: 0.99999994, g: 0.99999994, b: 0.99999994, a: 1}
-    - _SpecularTint: {r: 0.434, g: 0.435, b: 0.444, a: 1}
-    - _VertexBaseColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Shift: 0.114
+    - _SoftRim: 2.93
+    - _SrcBlend: 5
+    - _StrandOpacity: 0.561
+    - _Taper: 12
+    - _TextureWeight: 0.956
+    - _ThinTrim: 0.4
+    - _TipTrim: 0.59
+    - _UnderFade: 0.7
+    - _Variation: 0.45
+    - _ViewWidth: 85
+    - _ZWrite: 0
+    m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &4295666034052904773

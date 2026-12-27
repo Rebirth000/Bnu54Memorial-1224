@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MF9_ShortHair_Undercoat
+  m_Shader: {fileID: 4800000, guid: a6edd5dfc7c052d4bbdb74b42f734c43, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _MF9_CAP
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2999
+  stringTagMap:
+    RenderType: Transparent
+  disabledShaderPasses:
+  - DepthOnly
+  - DepthNormals
+  - SHADOWCASTER
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _DiffuseMap:
+        m_Texture: {fileID: 2800000, guid: 59fd6cff650d677479cd8e3220262010, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FlowMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _IDMap:
+        m_Texture: {fileID: 2800000, guid: 87454a06789b2a14da41141f943aa803, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RootMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BaseEnergy: 0.0027
+    - _Cap: 1
+    - _CapCurve: 0.003
+    - _CapMip: 5.69
+    - _CombScale: 4.41
+    - _CombWeight: 0.37
+    - _CoreCut: 0.7
+    - _CrownCut: 0.3
+    - _CrownFade: 0.5
+    - _DiffuseStrength: 0.42
+    - _DstBlend: 10
+    - _EdgeFade: 0.52
+    - _Falloff: 1
+    - _FiberWeight: 0.45
+    - _FineRake: 1.19
+    - _Fringe: 0.7
+    - _FuzzLift: 0
+    - _Gloss: 0.023
+    - _GrazingTrim: 0.3
+    - _HighlightWidth: 0.4
+    - _KeyMix: 0.38
+    - _LightBalance: 0.8
+    - _LightWidth: 22
+    - _OffsetMeters: 0
+    - _Rim: 0.026
+    - _RootDepth: 0.22
+    - _RoughBias: 0.1
+    - _Shade: 0.4
+    - _ShadowClip: 0.75
+    - _Shift: 0.016
+    - _SoftRim: 3
+    - _SrcBlend: 5
+    - _StrandOpacity: 0.52
+    - _Taper: 11.95
+    - _TextureWeight: 0.66
+    - _ThinTrim: 0.5
+    - _TipTrim: 0.64
+    - _UnderFade: 0.91
+    - _Variation: 0.26
+    - _ViewWidth: 34
+    - _ZWrite: 0
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

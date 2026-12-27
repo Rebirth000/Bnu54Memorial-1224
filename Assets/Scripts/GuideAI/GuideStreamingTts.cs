@@ -11,7 +11,8 @@ using Newtonsoft.Json.Linq;
 
 namespace Bnu.GuideAI
 {
-    // All continuations run on Unity's main thread. Each receive is bounded; no worker writes PCM.
+    // The socket reader decodes packets off-thread. Only the Unity thread touches
+    // the reply, captions, playback state and timing record.
     internal sealed class GuideStreamingTts
     {
         readonly Queue<string> phrases = new Queue<string>();
@@ -84,6 +85,9 @@ namespace Bnu.GuideAI
             }
             using var socket = await Connect();
             Timing?.Mark("socket");
+            var owner = SynchronizationContext.Current;
+            var timeout = TimeSpan.FromSeconds(configuration.RequestTimeoutSeconds);
+            var lifetime = cancel.Token;
             async Task Send(string action, JObject payload)
             {
                 var message = new JObject { ["header"] = new JObject { ["action"] = action,
@@ -96,7 +100,7 @@ namespace Bnu.GuideAI
                 ["parameters"] = new JObject { ["text_type"] = "PlainText", ["voice"] = configuration.SpeechVoice,
                     ["format"] = "pcm", ["sample_rate"] = GuideReply.SampleRate }, ["input"] = new JObject() });
             var ready = new TaskCompletionSource<bool>();
-            bool finishSent = false;
+            int finishSent = 0;
             async Task SendText()
             {
                 try
@@ -118,13 +122,33 @@ namespace Bnu.GuideAI
                             Math.Max(1, (int)Math.Ceiling(180 - (GuideDialogue.Clock - pendingSince) * 1000));
                         await textReady.WaitAsync(wait, cancel.Token);
                     }
-                    finishSent = true;
+                    Volatile.Write(ref finishSent, 1);
                     await Send("finish-task", new JObject { ["input"] = new JObject() });
                 }
                 catch { cancel.Cancel(); socket.Abort(); throw; }
             }
             async Task Receive()
             {
+                // Post in wire order without waiting a Unity frame per packet. The
+                // completion fence keeps the reply open until all callbacks have run.
+                var drained = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                Exception callbackFailure = null;
+                void Deliver(Action action)
+                {
+                    if (owner == null) { action(); return; }
+                    owner.Post(_ =>
+                    {
+                        if (lifetime.IsCancellationRequested) return;
+                        try { action(); }
+                        catch (Exception error)
+                        {
+                            callbackFailure = error;
+                            cancel.Cancel();
+                            socket.Abort();
+                        }
+                    }, null);
+                }
+                using var stop = lifetime.Register(() => drained.TrySetCanceled());
                 int odd = -1, total = 0, delivered = 0;
                 var prefix = new GuidePcmLeadIn();
                 var buffer = new byte[16384];
@@ -133,8 +157,8 @@ namespace Bnu.GuideAI
                 {
                     while (true)
                     {
-                        var packet = await socket.ReceiveAsync(new ArraySegment<byte>(buffer), cancel.Token);
-                        cancel.CancelAfter(TimeSpan.FromSeconds(configuration.RequestTimeoutSeconds));
+                        var packet = await socket.ReceiveAsync(new ArraySegment<byte>(buffer), lifetime).ConfigureAwait(false);
+                        cancel.CancelAfter(timeout);
                         if (packet.MessageType == WebSocketMessageType.Close)
                             throw new InvalidDataException("TTS在完成前断流");
                         if (packet.MessageType == WebSocketMessageType.Binary)
@@ -153,12 +177,16 @@ namespace Bnu.GuideAI
                             if ((total += joined.Length) > GuideReply.MaximumSamples * 2)
                                 throw new InvalidDataException("TTS音频超过120秒");
                             cancel.Token.ThrowIfCancellationRequested();
-                            Timing?.Mark("rawPcm");
+                            if (total == joined.Length) Deliver(() => Timing?.Mark("rawPcm"));
                             joined = prefix.Process(joined);
                             if (joined.Length == 0) continue;
-                            if (Timing != null) Timing.RemovedSamples = prefix.Removed;
+                            int trimmed = prefix.Removed;
                             delivered += joined.Length / 2;
-                            pcm(joined);
+                            Deliver(() =>
+                            {
+                                if (Timing != null) Timing.RemovedSamples = trimmed;
+                                pcm(joined);
+                            });
                             continue;
                         }
                         json.Write(buffer, 0, packet.Count);
@@ -171,31 +199,47 @@ namespace Bnu.GuideAI
                         string kind = (string)header["event"];
                         if (kind == "task-started")
                         {
-                            Timing?.Mark("ttsReady");
+                            Deliver(() => Timing?.Mark("ttsReady"));
                             if (!ready.TrySetResult(true)) throw new InvalidDataException("TTS重复开始");
                         }
                         else if (kind == "result-generated")
                         {
-                            if (message["payload"]?["output"] is JObject output)
-                                CaptionReceived?.Invoke(output, delivered);
+                            // Optional metadata may be empty or describe a different event.
+                            // Keep task validation and binary PCM processing independent.
+                            if (message["payload"] is JObject payload && payload["output"] is JObject output &&
+                                output["type"]?.Type == JTokenType.String &&
+                                (string)output["type"] is "sentence-begin" or "sentence-end")
+                            {
+                                int offset = delivered;
+                                Deliver(() => CaptionReceived?.Invoke(output, offset));
+                            }
                         }
                         else if (kind == "task-failed") throw new InvalidDataException("TTS服务拒绝任务");
                         else if (kind == "task-finished")
                         {
-                            if (!finishSent || delivered == 0 || odd >= 0) throw new InvalidDataException("TTS完成状态或PCM无效");
-
+                            if (Volatile.Read(ref finishSent) == 0 || delivered == 0 || odd >= 0)
+                                throw new InvalidDataException("TTS完成状态或PCM无效");
+                            Deliver(() => drained.TrySetResult(true));
+                            await drained.Task.ConfigureAwait(false);
                             return;
                         }
                     }
                 }
-                catch { cancel.Cancel(); ready.TrySetCanceled(); socket.Abort(); throw; }
+                catch
+                {
+                    cancel.Cancel();
+                    ready.TrySetCanceled();
+                    socket.Abort();
+                    if (callbackFailure != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(callbackFailure).Throw();
+                    throw;
+                }
             }
-            try { await Task.WhenAll(SendText(), Receive()); }
+            try { await Task.WhenAll(SendText(), owner == null ? Receive() : Task.Run(Receive)); }
             finally { cancel.Cancel(); socket.Abort(); }
         }
     }
 
-    // Retain 50 ms of digital silence and every nonzero sample, even in the
+    // Retain 8 ms of digital silence and every nonzero sample, even in the
     // first syllable. Only the beginning of the entire stream is eligible.
     internal sealed class GuidePcmLeadIn
     {
@@ -211,7 +255,7 @@ namespace Bnu.GuideAI
             zeros += i / 2;
             if (i == packet.Length) return Array.Empty<byte>();
             started = true;
-            int keep = Math.Min(zeros, GuideReply.SampleRate / 20);
+            int keep = Math.Min(zeros, GuideReply.SampleRate / 125);
             Removed = zeros - keep;
             if (i == keep * 2) return packet;
             var output = new byte[keep * 2 + packet.Length - i];

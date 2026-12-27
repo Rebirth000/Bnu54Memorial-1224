@@ -24,6 +24,8 @@ namespace Bnu.GuideAI
         internal bool TextComplete { get; set; }
         internal bool Cancelled;
         internal bool StreamingSpeech;
+        // A follow-up question or short notice cannot displace an interrupted explanation.
+        internal bool PreserveContext;
         internal int StartupMilliseconds = 600, ResumeMilliseconds = 600;
         internal bool Failed;
         internal long Turn, Task;
@@ -45,10 +47,17 @@ namespace Bnu.GuideAI
         readonly List<(int end, CaptionCue cue)> ranges = new();
         string spokenKeys = "";
         int matchedKeys;
+        (GuideExpression? face, string animation)? earlyCue;
         static string Keys(string text) => Regex.Replace(text, @"[^\p{L}\p{N}]", "");
 
         internal void AppendText(string piece, GuideExpression? face, string animation = null)
         {
+            if (ranges.Count == 0 && earlyCue is { } cue)
+            {
+                face ??= cue.face;
+                animation ??= cue.animation;
+                earlyCue = null;
+            }
             Transcript += piece;
             spokenKeys += Keys(piece);
             ranges.Add((spokenKeys.Length, new CaptionCue { Line = ranges.Count, Text = piece,
@@ -106,22 +115,47 @@ namespace Bnu.GuideAI
             return cue;
         }
 
+        // Caption timestamps can arrive on either side of the opening's cue.
+        internal void ApplyOpening(GuideExpression? face, string animation)
+        {
+            void Apply(CaptionCue cue)
+            {
+                if (cue.Line != 0) return;
+                cue.ModelFace = face;
+                cue.ModelAnimation = animation;
+            }
+            if (ranges.Count > 0) Apply(ranges[0].cue);
+            else earlyCue = (face, animation);
+            foreach (var cue in Captions)
+            {
+                Apply(cue);
+                if (cue.Parts != null) foreach (var part in cue.Parts) Apply(part);
+            }
+        }
         internal void RestoreRanges(GuideReply previous) => ranges.AddRange(previous.ranges);
 
         internal void AddCaption(JObject output, int sample)
         {
-            int index = (int?)output["sentence"]?["index"] ?? -1;
+            // A malformed optional caption must not cancel the audio task or
+            // turn a missing, fractional or oversized index into a valid cue.
+            if (sample < 0 || sample > MaximumSamples || output?["type"]?.Type != JTokenType.String)
+                return;
             string kind = (string)output["type"];
-            string text = (string)output["original_text"];
-            if (index < 0) return;
+            if (kind is not ("sentence-begin" or "sentence-end") ||
+                output["sentence"] is not JObject sentence ||
+                sentence["index"] is not JValue number ||
+                number.Type is not (JTokenType.Integer or JTokenType.String) ||
+                !int.TryParse(number.ToString(), System.Globalization.NumberStyles.None,
+                    System.Globalization.CultureInfo.InvariantCulture, out int index)) return;
+            string text = output["original_text"]?.Type == JTokenType.String ? (string)output["original_text"] : null;
             var cue = Captions.Find(item => item.Index == index);
-            if (kind == "sentence-begin" && cue == null && !string.IsNullOrEmpty(text))
+            if (kind == "sentence-begin" && cue == null && !string.IsNullOrWhiteSpace(text))
             {
                 cue = new CaptionCue { Index = index, StartSample = sample, Text = text };
                 Match(cue);
                 Captions.Add(cue);
             }
-            if (kind == "sentence-end" && cue != null && cue.EndSample == 0)
+            if (kind == "sentence-end" && cue != null && cue.EndSample == 0 && sample > cue.StartSample)
             {
                 cue.EndSample = sample;
                 if (cue.Parts != null)
@@ -134,7 +168,8 @@ namespace Bnu.GuideAI
                         part.EndSample = At(part.EndSample);
                     }
                 }
-                if (!string.IsNullOrEmpty(text)) cue.Text = text;
+                // A valid end marker can omit its text. Keep the original wording.
+                if (!string.IsNullOrWhiteSpace(text)) cue.Text = text;
             }
         }
         internal GuideReply(string id, string transcript, byte[] pcm)
@@ -171,6 +206,7 @@ namespace Bnu.GuideAI
         readonly List<JObject> heardArrival = new List<JObject>();
         JObject partial;
         long currentTurn;
+        long preserveContextTurn = -1;
         long departureTurn = -1;
         long departureTask = -1;
         long departureGeneration = -1;
@@ -188,6 +224,7 @@ namespace Bnu.GuideAI
         {
             if (turn != currentTurn) throw new OperationCanceledException();
             return new GuideReply(id) { Turn = turn, Task = protocol.TaskId, StreamingSpeech = true,
+                PreserveContext = turn == preserveContextTurn,
                 StartupMilliseconds = settings.StartupBufferMilliseconds, ResumeMilliseconds = settings.ResumeBufferMilliseconds };
         }
         internal void OfferTextReply(GuideReply reply)
@@ -210,39 +247,26 @@ namespace Bnu.GuideAI
         public bool IsCurrent(GuideReply reply) => reply != null && !reply.Failed && !reply.Cancelled && offered.Contains(reply) && reply.Turn == currentTurn && reply.Task == protocol.TaskId
             && (!reply.ArrivalTicket.HasValue || protocol.Accept(reply.ArrivalTicket.Value));
         public void Invalidate() { ++currentTurn; foreach (var reply in offered) reply.Cancelled = true; offered.Clear(); }
-        static bool PromisesMovement(string text)
-        {
-            foreach (string clause in Regex.Split(text ?? "", @"[，,。！？!?；;：:\n]"))
-            {
-                if (Regex.IsMatch(clause, @"已经出发|已出发|正在(?:前往|走向|带路)")) return true;
-                // A comma can separate the second option of a question from its opening “你想…”.
-                // Remove only the offered action so any separate departure claim is still checked.
-                string claim = Regex.Replace(clause, @"^\s*还是(?:想|希望)?让(?:我|我们)(?:来)?(?:带|领)[你您]", "");
-                // A capability or an invitation asks the visitor to choose a destination.
-                if (Regex.IsMatch(clause, @"能否|要不要|想不想|是否|需要|希望|想让|想去|想前往|想先|愿意|哪[个一处里站]|[吗呢么]\s*$|我(?:也|还|都)?(?:可以|能够|能为|能带|负责|会为)|如果|随时")) continue;
-                if (Regex.IsMatch(claim, @"(?:我(?:们)?(?:现在|马上|这就|来)?|这就|马上)(?:带|领)[你您]|请[你您]?(?:沿路)?(?:跟(?:紧|上|着)?我|随我)|(?:这就|马上|现在)(?:继续)?出发|(?:我们|咱们)(?:这就|现在|接着|一起)?(?:继续走|继续出发|出发|前往)")) return true;
-            }
-            return false;
-        }
-        bool ContradictsNavigation(string transcript, bool movementAccepted)
-        {
-            if (PromisesMovement(transcript) && (!movementAccepted || (protocol.State != GuideState.Moving && departureTurn != currentTurn))) return true;
-            bool arrived = protocol.State == GuideState.Arrived || protocol.State == GuideState.Speaking || protocol.State == GuideState.Media;
-            return !arrived && Regex.IsMatch(transcript, @"(?:我们|咱们|我和你)(?:已经|现在)?(?:到达|到了|到站了)|(?:^|[。！])(?:已经|已)到达");
-        }
         public void RecordPartial(GuideReply reply, int samples)
         {
             if (reply == null || !offered.Contains(reply) || samples <= 0) return;
+            int playedSamples = Math.Min(samples, reply.SampleCount);
+            string playedText = string.Concat(reply.Captions
+                .Where(c => c.EndSample > 0 && c.EndSample <= playedSamples).Select(c => c.Text));
+            RecordVisitorPlayback(reply, playedText, false);
+            if (reply.PreserveContext) return;
             partial = new JObject { ["id"]=reply.ResponseId, ["unfinishedSegment"]=reply.Transcript,
                 ["task"]=reply.Task,
-                ["playedText"]=string.Concat(reply.Captions.Where(c => c.EndSample > 0 && c.EndSample <= samples).Select(c => c.Text)),
-                ["playedSamples"]=Math.Min(samples,reply.SampleCount), ["totalSamples"]=reply.SampleCount,
+                ["playedText"]=playedText,
+                ["playedSamples"]=playedSamples, ["totalSamples"]=reply.SampleCount,
                 ["synthesisComplete"]=reply.SynthesisComplete,
                 ["sampleRate"]=24000 };
         }
         public bool ConfirmPlayed(GuideReply reply)
         {
             if (!IsCurrent(reply) || !reply.SynthesisComplete || !reply.TextComplete) return false;
+            RecordVisitorPlayback(reply, reply.Transcript, true);
+            if (reply.PreserveContext) return offered.Remove(reply);
             var played = new JObject { ["id"]=reply.ResponseId, ["task"]=reply.Task, ["text"]=reply.Transcript };
             if (reply.ArrivalTicket.HasValue)
             {
@@ -317,21 +341,6 @@ namespace Bnu.GuideAI
             return nearest == null ? campus : nearest.VisitorName + "附近";
         }
 
-        static bool MentionsStationCount(JObject introduction, string transcript)
-        {
-            int count = (int)introduction["stationCount"];
-            string number = count == 4 ? "四|4" : count.ToString();
-            return Regex.IsMatch(transcript, $@"(?:{number})\s*(?:处|个|座)");
-        }
-
-        static bool MatchesIntroductionDetails(JObject introduction, string transcript, string priorText = "")
-        {
-            return MentionsStationCount(introduction, priorText + transcript) &&
-                transcript.Contains((string)introduction["playerLocation"]) &&
-                introduction["stationNames"].Values<string>().All(name => transcript.Contains(name)) &&
-                Regex.IsMatch(transcript, @"(?:想|愿意|希望).*(?:哪|哪个).*历史.*(?:还是|或者|或).*(?:参观|看看)");
-        }
-
         JObject IntroductionFacts() => new JObject
         {
             ["ok"]=true, ["action"]="introduce", ["stationCount"]=registry.stations.Length,
@@ -339,7 +348,7 @@ namespace Bnu.GuideAI
             ["playerLocation"]=PlayerLocation()
         };
 
-        public static JArray Tools => BuildTools(false, true);
+        public static JArray Tools => ResponseTool(ActionDescriptions.Keys);
 
         internal static bool ValidControl(string name, JObject args)
         {
@@ -356,13 +365,19 @@ namespace Bnu.GuideAI
             if (string.IsNullOrWhiteSpace(arguments)) return Rejected("invalid_arguments");
             try
             {
-                var parsed = new GuideStructuredReply((_, _, _) => { }).Finish(name, arguments);
+                // Preserve direct callers of the local actions as well as the advertised function.
+                var reply = new GuideStructuredReply((_, _, _) => { },
+                    visitorActions: name == ResponseFunction ? ResponseActions(Tools) : null);
+                var parsed = reply.Finish(name, arguments);
+                name = reply.ActionName;
+                if (GuideStructuredReply.Notice(name))
+                    return new JObject { ["ok"]=true, ["action"]=name };
                 if (name == "introduce") return IntroductionFacts();
                 if (GuideStructuredReply.Spoken(name))
                     return new JObject { ["ok"]=true, ["action"]=name, ["scene"]=Scene() };
                 return ExecuteControl(turn, task, name, parsed, false);
             }
-            catch (Exception e) when (e is JsonException || e is InvalidDataException)
+            catch (Exception e) when (e is JsonException || e is InvalidDataException || e is IncompleteGuideResponseException)
             { return Rejected("invalid_arguments"); }
         }
 
@@ -391,6 +406,9 @@ namespace Bnu.GuideAI
             {
                 case "go_to":
                     result = navigation.GoTo((StationId)Enum.Parse(typeof(StationId), (string)id), task);
+                    // Reconfirming an active walk must not stop it or arm a second departure.
+                    if (result.Accepted && result.Reason == "destination_already_active" &&
+                        protocol.State == GuideState.Moving) break;
                     if (result.Accepted && deferDeparture)
                     {
                         var acceptedTask = protocol.TaskId;
@@ -404,7 +422,14 @@ namespace Bnu.GuideAI
                         }
                     }
                     break;
-                case "pause": departureTurn = -1; result = navigation.Pause(task); break;
+                case "pause":
+                    departureTurn = -1;
+                    result = protocol.State == GuideState.Paused && !protocol.HasReachedDestination
+                        ? new OperationResult(true, "already_paused") : navigation.Pause(task);
+                    break;
+                case "resume" when protocol.State == GuideState.Moving:
+                    result = new OperationResult(true, "already_moving");
+                    break;
                 case "resume":
                     result = navigation.Resume(task);
                     if (result.Accepted && deferDeparture && protocol.State == GuideState.Moving)

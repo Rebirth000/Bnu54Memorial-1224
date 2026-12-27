@@ -102,6 +102,7 @@ namespace Bnu.GuideAI
         void OnDisable()
         {
             if (canvas) canvas.enabled = false;
+            ClearVisitorHistory();
             if (!input || input.ConversationPanel != this) return;
             input.CaptureStarted -= OnCaptureStarted;
             input.AsrPartialChanged -= OnPartial;
@@ -118,6 +119,17 @@ namespace Bnu.GuideAI
         void OnDestroy()
         {
             if (runtimeFont) Destroy(runtimeFont);
+        }
+
+        internal void ClearVisitorHistory()
+        {
+            BeginTurn();
+            history.Clear();
+            showHistory = false;
+            historyOffset = 0;
+            if (historyText) historyText.text = "";
+            if (visitor) visitor.text = "";
+            MarkHistoryDirty();
         }
 
         void OnCaptureStarted()
@@ -314,8 +326,9 @@ namespace Bnu.GuideAI
             var size = new Vector2(width, height);
             if (card.sizeDelta != size) card.sizeDelta = size;
             string current = input.PresentationStatus;
-            if (!clearView && !input.Recording && progress.Length > 0) current = progress;
-            if (current == "就绪") current = "按住Space说话";
+            if (!clearView && !input.DeviceUnavailable && !input.Recording && progress.Length > 0 &&
+                !current.Contains("失败") && !current.Contains("超时")) current = progress;
+            if (current == "就绪") current = GuideMicrophoneInput.InputHint;
             SetText(status, current);
             SetVisible(shortcuts.gameObject, true);
             SetText(shortcuts, historyOpen ? "F7 关闭记录 · PgUp / PgDn 翻阅" :
@@ -338,7 +351,7 @@ namespace Bnu.GuideAI
                 visitorScroller.Update(Time.unscaledDeltaTime);
                 UpdateSpokenCaption();
             }
-            if (devicesOpen) SetText(deviceText, "识别  千问云端    麦克风  " + input.SelectedMicrophone);
+            if (devicesOpen) SetText(deviceText, GuideMicrophoneInput.InputHint + "    识别  千问云端    麦克风  " + input.SelectedMicrophone);
             if (historyOpen) DrawHistory(width);
         }
 

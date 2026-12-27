@@ -13,7 +13,7 @@ namespace Bnu.GuideAI
     {
         [SerializeField] GuideMicrophoneInput input;
         [SerializeField] Transform head;
-        [SerializeField, Min(0)] float heightAboveHeadBone = .46f;
+        [SerializeField, Min(0)] float heightAboveHeadBone = .345f;
         [SerializeField] Sprite waiting;
         [SerializeField] Sprite listening;
         [SerializeField] Sprite thinking;
@@ -46,10 +46,12 @@ namespace Bnu.GuideAI
 
         void LateUpdate()
         {
-            var state = input ? input.BubbleState : GuideBubbleState.Hidden;
+            var state = input && input.isActiveAndEnabled && input.DialogueAllowed
+                ? input.BubbleState : GuideBubbleState.Hidden;
             if (state == GuideBubbleState.Hidden || !head)
             {
                 canvas.enabled = false;
+                displayed = GuideBubbleState.Hidden;
                 return;
             }
 

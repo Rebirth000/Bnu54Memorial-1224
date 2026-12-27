@@ -28845,6 +28845,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 26470f8cf40e4914f9f2f6edc3113d7c, type: 2}
     - target: {fileID: 477629845579643838, guid: 73d53e5319622e6408bbf3ef3d1a7342, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 09c70005642cefe4d86a9e0bc65b6405, type: 2}
+    - target: {fileID: 477629845579643838, guid: 73d53e5319622e6408bbf3ef3d1a7342, type: 3}
       propertyPath: m_LightProbeUsage
       value: 4
       objectReference: {fileID: 0}
@@ -28856,6 +28860,10 @@ PrefabInstance:
       propertyPath: m_ReflectionProbeUsage
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 477629845579643838, guid: 73d53e5319622e6408bbf3ef3d1a7342, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 22bd1ac03a3bc6449b0f9d4f872a82d8, type: 2}
     - target: {fileID: 1935683373859941195, guid: 73d53e5319622e6408bbf3ef3d1a7342, type: 3}
       propertyPath: manipulator
       value: 1
@@ -29088,6 +29096,10 @@ PrefabInstance:
       propertyPath: m_ReflectionProbeUsage
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 8105683687278684469, guid: 73d53e5319622e6408bbf3ef3d1a7342, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 7bac5cd6f2601184bb75ca92018143fd, type: 2}
     - target: {fileID: 8105683687278684469, guid: 73d53e5319622e6408bbf3ef3d1a7342, type: 3}
       propertyPath: m_LightProbeUsage
       value: 4

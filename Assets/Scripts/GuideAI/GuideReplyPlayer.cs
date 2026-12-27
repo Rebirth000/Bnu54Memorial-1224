@@ -19,6 +19,7 @@ namespace Bnu.GuideAI
         double lastDataAt;
         public int BufferingCount { get; private set; }
         internal bool HasStartedReply => started && current != null;
+        internal bool IsBuffering => HasStartedReply && buffering;
         internal bool ReplyFinished => playbackFinished;
 
         // Use the playing clip, even when the next reply has already been approved.
@@ -352,9 +353,11 @@ namespace Bnu.GuideAI
             position = Mathf.Min(position, available);
             PlayedSamples = Mathf.Max(PlayedSamples, current.StartSample + position);
             if (started && !buffering) current.Timing?.Observe(PlayedSamples);
-            if (started && !buffering && !voiceSource.isPlaying)
-            { FailPlayback("audio_stopped_externally"); return; }
-            if (started && current.SynthesisComplete && !buffering && voiceSource.isPlaying && position >= available)
+            // A delayed frame may observe a stopped source already in the silent
+            // tail. Only a measured cursor past the last voice sample can finish
+            // a reply. Elapsed time alone must never release a pending route.
+            if (started && !buffering && current.SynthesisComplete && available > 0 &&
+                PlayedSamples >= current.SampleCount)
             {
                 PlayedSamples = current.SampleCount;
                 voiceSource.Stop();
@@ -362,9 +365,14 @@ namespace Bnu.GuideAI
                 if (!DepartureBusy) FinishPlayback();
                 return;
             }
+            if (started && !buffering && !voiceSource.isPlaying)
+            { FailPlayback("audio_stopped_externally"); return; }
             if (!started)
             {
-                if (available < GuideReply.SampleRate * current.StartupMilliseconds / 1000 && !current.SynthesisComplete) return;
+                // Keep the larger rebuffer threshold for a real underrun.
+                int startup = !current.ArrivalTicket.HasValue
+                    ? Mathf.Min(120, current.StartupMilliseconds) : current.StartupMilliseconds;
+                if (available < GuideReply.SampleRate * startup / 1000 && !current.SynthesisComplete) return;
                 voiceSource.clip = clip;
                 voiceSource.loop = false;
                 voiceSource.Play();
@@ -385,8 +393,12 @@ namespace Bnu.GuideAI
                 }
                 return;
             }
-            int guard = Mathf.CeilToInt(GuideReply.SampleRate *
-                Mathf.Max(.1f, Time.unscaledDeltaTime * 2) * Mathf.Max(1, voiceSource.pitch));
+            // A single slow frame should not force an already buffered first word to
+            // wait for the entire secondary buffer. Never run into unwritten samples.
+            bool interactive = !current.ArrivalTicket.HasValue;
+            float ahead = interactive ? Mathf.Clamp(Time.unscaledDeltaTime * 2, .035f, .055f)
+                : Mathf.Max(.1f, Time.unscaledDeltaTime * 2);
+            int guard = Mathf.CeilToInt(GuideReply.SampleRate * ahead * Mathf.Max(1, voiceSource.pitch));
             if (!current.SynthesisComplete && remaining <= guard)
             {
                 voiceSource.Pause();

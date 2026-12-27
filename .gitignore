@@ -8,6 +8,8 @@
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
 /.utmp/
 /.gradle/
 /ExportedObj/
@@ -55,6 +57,10 @@ __pycache__/
 /Assets/Reallusion/DataLink_Imports/RL_DataLink_Server_Message_Log.txt.meta
 
 # 本机凭据与签名材料
+/Assets/Resources/GuideAI/GuideDeepSeekCredential.asset
+/Assets/Resources/GuideAI/GuideDeepSeekCredential.asset.meta
+/Assets/Resources/GuideAI/GuideApiCredentials.asset
+/Assets/Resources/GuideAI/GuideApiCredentials.asset.meta
 .env
 .env.*
 !.env.example

@@ -7220,6 +7220,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 153982007679157697, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_MoveSpeed
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1178791450436251564, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_CameraYOffset
       value: 2
@@ -7567,7 +7571,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 176568455}
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: -0.021380061}
+  m_LocalPosition: {x: 0, y: 0, z: -0.024154149}
   m_LocalScale: {x: 0.0011160997, y: 0.0011160997, z: 0.0011160997}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7575,8 +7579,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.000114369344, y: 1.9381274}
-  m_SizeDelta: {x: 384, y: 140}
+  m_AnchoredPosition: {x: -0.00052859314, y: 1.8762054}
+  m_SizeDelta: {x: 188, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &176568457
 MonoBehaviour:
@@ -7592,7 +7596,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bnu.GuideAI.GuideStatusBubble
   input: {fileID: 1485611223}
   head: {fileID: 1987783187}
-  heightAboveHeadBone: 0.46
+  heightAboveHeadBone: 0.345
   waiting: {fileID: 21300000, guid: d0fab444afcd59645b76097be95b8e29, type: 3}
   listening: {fileID: 21300000, guid: cc1f0811af918174e9f7887b9e4daf3b, type: 3}
   thinking: {fileID: 21300000, guid: 0602c7f6942ec1443ac0f8f1ce44f298, type: 3}
@@ -83433,8 +83437,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce03015eedf9d20479bd6be3775148fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bnu.GuideAI.GuideMicrophoneInput
-  talkKey: 1
-  silenceRms: 0.003
   showDebugOverlay: 1
 --- !u!114 &1485611224
 MonoBehaviour:
@@ -83462,13 +83464,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bnu.GuideAI.GuideApiConfiguration
   region: cn-beijing
-  workspaceId: llm-hh4um2x9bw78snqr
-  asrApiKey: 
-  textApiKey: 
-  textProvider: 0
-  textModel: qwen3.7-flash
+  workspaceId: 
+  textProvider: 1
+  textModel: deepseek-v4.1-flash-1214
   textEndpoint: 
-  speechApiKey: 
+  deepSeekModel: deepseek-flash
+  enableWebSearch: 0
   speechProvider: 0
   speechModel: cosyvoice-v3-flash
   speechVoice: longanyang
@@ -93535,35 +93536,35 @@ MonoBehaviour:
     clip: {fileID: 2838367560402370007, guid: 441a951a7f904eaeb7f8ec34d4bf03e6, type: 3}
     travel:
     - 0
-    - 0.00250503235
+    - 0.0025050323
     - 0.007753117
-    - 0.0164003409
+    - 0.016400341
     - 0.02891419
-    - 0.0442696847
+    - 0.044269685
     - 0.0617873
     - 0.08150851
     - 0.10330721
-    - 0.127279073
+    - 0.12727907
     - 0.1539003
-    - 0.182867557
+    - 0.18286756
     - 0.21350795
-    - 0.245393708
+    - 0.24539371
     - 0.2782391
-    - 0.312371731
-    - 0.346172929
+    - 0.31237173
+    - 0.34617293
     - 0.379511
-    - 0.415718228
-    - 0.455348343
-    - 0.495814174
-    - 0.536186934
+    - 0.41571823
+    - 0.45534834
+    - 0.49581417
+    - 0.53618693
     - 0.5758181
-    - 0.615053535
+    - 0.61505353
     - 0.6543113
-    - 0.694661736
+    - 0.69466174
     - 0.7371986
-    - 0.780225158
+    - 0.78022516
     - 0.8224184
-    - 0.863544166
+    - 0.86354417
   walkLoop:
     clip: {fileID: 5812220751296067160, guid: 70e17bbef9db4af7adf5afb8e82d2d56, type: 3}
     travel:
@@ -93571,114 +93572,115 @@ MonoBehaviour:
     - 0.041829586
     - 0.08195771
     - 0.120700836
-    - 0.161986783
-    - 0.206545562
-    - 0.251932532
-    - 0.297144145
-    - 0.342127532
+    - 0.16198678
+    - 0.20654556
+    - 0.25193253
+    - 0.29714414
+    - 0.34212753
     - 0.3861794
-    - 0.428861052
-    - 0.471139073
+    - 0.42886105
+    - 0.47113907
     - 0.5144223
     - 0.5574967
     - 0.599527
     - 0.6404491
     - 0.6820735
-    - 0.722052455
+    - 0.72205245
     - 0.7606447
     - 0.8017939
     - 0.8462539
     - 0.8915471
     - 0.9366771
     - 0.9815791
-    - 1.02559519
-    - 1.06831145
+    - 1.0255952
+    - 1.0683115
     - 1.1106993
-    - 1.15413606
-    - 1.19738889
-    - 1.23959827
-    - 1.28072393
+    - 1.1541361
+    - 1.1973889
+    - 1.2395983
+    - 1.2807239
   walkStopLeft:
     clip: {fileID: -8865385167699316049, guid: 5bfcc60590b7412ba8b790d1cd88b800, type: 3}
     travel:
     - 0
     - 0.041829586
-    - 0.0821343958
+    - 0.082134396
     - 0.121554404
-    - 0.163130075
-    - 0.206035733
-    - 0.247144058
+    - 0.16313007
+    - 0.20603573
+    - 0.24714406
     - 0.286437
-    - 0.325076222
-    - 0.363496184
-    - 0.400667429
+    - 0.32507622
+    - 0.36349618
+    - 0.40066743
     - 0.4369552
-    - 0.473070651
+    - 0.47307065
     - 0.508185
     - 0.5415976
-    - 0.573547661
+    - 0.57354766
     - 0.6055194
     - 0.6348203
     - 0.6613395
-    - 0.685890436
+    - 0.68589044
     - 0.7086485
     - 0.7289945
-    - 0.746673465
+    - 0.74667346
     - 0.7607812
-    - 0.771698833
+    - 0.77169883
     - 0.7801937
-    - 0.786619842
-    - 0.790741742
+    - 0.78661984
+    - 0.79074174
     - 0.7929939
     - 0.7943492
-    - 0.794859231
-    - 0.795011938
+    - 0.79485923
+    - 0.79501194
     - 0.7950872
-    - 0.795191765
+    - 0.79519176
     - 0.7952382
   walkStopRight:
     clip: {fileID: 3894503543592630768, guid: f4e00134151045adb0c1afb5363eb0f5, type: 3}
     travel:
     - 0
-    - 0.0416241847
-    - 0.0816664249
-    - 0.120331563
-    - 0.160631627
-    - 0.202020466
-    - 0.241735011
-    - 0.280097038
-    - 0.318414032
+    - 0.041624185
+    - 0.081666425
+    - 0.12033156
+    - 0.16063163
+    - 0.20202047
+    - 0.24173501
+    - 0.28009704
+    - 0.31841403
     - 0.356982
-    - 0.394411325
-    - 0.430962682
+    - 0.39441133
+    - 0.43096268
     - 0.4673386
-    - 0.502691567
-    - 0.536302447
+    - 0.50269157
+    - 0.53630245
     - 0.5684085
     - 0.6004973
     - 0.6298639
-    - 0.656397045
-    - 0.680916846
+    - 0.65639704
+    - 0.68091685
     - 0.7036032
-    - 0.723839343
+    - 0.72383934
     - 0.7413801
     - 0.755339
     - 0.7661112
     - 0.7744745
-    - 0.780788064
+    - 0.78078806
     - 0.7848179
     - 0.7869984
     - 0.7882944
-    - 0.788755059
-    - 0.788876951
+    - 0.78875506
+    - 0.78887695
     - 0.7889396
     - 0.7890416
-    - 0.789087951
+    - 0.78908795
   leftTurn: {fileID: 7400000, guid: fe5a6fef5ac18a040a03488e90488471, type: 2}
   rightTurn: {fileID: 7400000, guid: 1b5e9c08946768549989240c30b3f4d6, type: 2}
   turnAround: {fileID: 7400000, guid: fe404843ef2712748a5550a6b71503df, type: 2}
   turnAroundLeft: {fileID: 7400000, guid: a26a57ddfa9a04c4ab5a60e6a084ca96, type: 2}
   positionConstraint: {fileID: 1769388293}
+  tourSpeed: 2
   stoppingDistance: 0.12
   animationBlend: 0.15
   turnInPlaceAngle: 35
@@ -97106,37 +97108,7 @@ MonoBehaviour:
     fadeOut: 0.8
     priority: 10
     blendMode: 2
-    emotions:
-    - emotionName: Focused
-      intensity: 0.7
-      weight: 0.25
-    - emotionName: Curious
-      intensity: 0.62
-      weight: 0.15
-    - emotionName: Sympathetic
-      intensity: 0.58
-      weight: 0.12
-    - emotionName: Happy
-      intensity: 0.5
-      weight: 0.1
-    - emotionName: Confused
-      intensity: 0.54
-      weight: 0.08
-    - emotionName: Impressed
-      intensity: 0.58
-      weight: 0.08
-    - emotionName: Skeptical
-      intensity: 0.54
-      weight: 0.07
-    - emotionName: Amused
-      intensity: 0.5
-      weight: 0.06
-    - emotionName: Surprised
-      intensity: 0.54
-      weight: 0.05
-    - emotionName: Tender
-      intensity: 0.5
-      weight: 0.04
+    emotions: []
     cycleMin: 4
     cycleMax: 8
     repeatBlend: 3
@@ -98657,7 +98629,7 @@ MonoBehaviour:
     MidMax: 0
     LowerMin: 0
     LowerMax: 0
-    UpperAdditive: 1
+    UpperAdditive: 0.25
     MidAdditive: 0
     LowerAdditive: 0
     UpperYield: 0

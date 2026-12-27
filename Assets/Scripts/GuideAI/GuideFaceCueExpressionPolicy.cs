@@ -1,46 +1,18 @@
-using System;
-
 namespace Bnu.GuideAI
 {
     internal enum GuideExpression { Neutral, Listen, Think, Welcome, Explain, Solemn, Question, Guide, Reason }
 
     internal static class GuideFaceCueExpressionPolicy
     {
-        // Applied only when entering a new spoken caption or changing conversation state.
-        internal static GuideExpression Select(GuideBubbleState state, string text)
+        // Model and fixed-clip cues take precedence. If metadata is missing,
+        // fall back to the conversation state without interpreting the text.
+        internal static GuideExpression Select(GuideBubbleState state, string text) => state switch
         {
-            if (state == GuideBubbleState.Listening) return GuideExpression.Listen;
-            if (state == GuideBubbleState.Thinking) return GuideExpression.Think;
-            if (state != GuideBubbleState.Replying || string.IsNullOrWhiteSpace(text))
-                return GuideExpression.Neutral;
-
-            var line = text.Trim();
-            if (Has(line, "惨案", "屠杀", "遇难", "牺牲", "烈士", "悼念", "哀悼", "罹难", "殉难",
-                    "逝世", "缅怀", "镇压", "伤亡", "被捕", "杀害", "枪杀", "侵略", "沉痛", "悲痛",
-                    "英勇献身", "悲壮", "枪击", "开枪", "死难", "哀思", "遇害", "殉国", "鲜血", "献出生命"))
-                return GuideExpression.Solemn;
-            if (line.EndsWith("？", StringComparison.Ordinal) || line.EndsWith("?", StringComparison.Ordinal) ||
-                Has(line, "您想先", "您是指", "你是指", "要不要我", "需要我为您", "可以吗", "好吗"))
-                return GuideExpression.Question;
-            if (Has(line, "请跟我", "请随我", "请看", "请往", "请移步", "咱们去", "我们前往",
-                    "我们接着看", "带您去", "带你去", "跟着我", "这边请"))
-                return GuideExpression.Guide;
-            if (line.StartsWith("您好", StringComparison.Ordinal) || line.StartsWith("你好", StringComparison.Ordinal) ||
-                Has(line, "欢迎您", "欢迎你", "欢迎大家", "欢迎来到", "大家好", "各位好", "很高兴见到",
-                    "很高兴为", "很荣幸为", "感谢您", "谢谢您", "谢谢大家", "不客气"))
-                return GuideExpression.Welcome;
-            if (Has(line, "之所以", "原因是", "因为", "由于", "导火索", "引发了", "爆发的", "关键在于",
-                    "矛盾在于", "问题在于", "值得注意", "需要注意"))
-                return GuideExpression.Reason;
-            return GuideExpression.Explain;
-        }
-
-        static bool Has(string text, params string[] phrases)
-        {
-            foreach (string phrase in phrases)
-                if (text.IndexOf(phrase, StringComparison.Ordinal) >= 0) return true;
-            return false;
-        }
+            GuideBubbleState.Listening => GuideExpression.Listen,
+            GuideBubbleState.Thinking => GuideExpression.Think,
+            GuideBubbleState.Replying when !string.IsNullOrWhiteSpace(text) => GuideExpression.Explain,
+            _ => GuideExpression.Neutral
+        };
 
         // Layered strengths scale the per-recipe weights in GuideCC5_EmotionLibrary.
         // The Solid rig has its own calibration.
